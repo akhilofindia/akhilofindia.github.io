@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kaus-thetaa.github.io/sitemap.xml
+Sitemap: https://akhilofindia.github.io/sitemap.xml

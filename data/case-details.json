@@ -1,0 +1,1140 @@
+{
+ "deep-researcher-agent": {
+  "kind": "Full-stack AI application",
+  "facts": [
+   [
+    "Type",
+    "Retrieval-augmented document Q&A"
+   ],
+   [
+    "Stack",
+    "FastAPI, FAISS, React + TypeScript"
+   ],
+   [
+    "Source",
+    "Open source on GitHub"
+   ]
+  ],
+  "concepts": [
+   "RAG",
+   "Semantic search",
+   "Vector embeddings",
+   "FAISS",
+   "SentenceTransformers",
+   "Chunking",
+   "Top-K retrieval",
+   "Extractive synthesis"
+  ],
+  "overview": [
+   "Deep Researcher Agent is a retrieval-augmented generation (RAG) system for long documents. Instead of reading a 60-page PDF to find one paragraph, you upload it, ask a question in plain English, and get back the passages that answer it, ranked by meaning rather than by keyword.",
+   "Every document is cleaned, split into overlapping-size chunks, converted into 384-dimensional vector embeddings with a SentenceTransformers MiniLM model, and stored in a FAISS index. A question goes through the same embedding model, FAISS returns the nearest chunks by vector distance, and the backend assembles a short summary from the most relevant sentences. Each result carries its source file, so you can see where an answer came from.",
+   "The backend is FastAPI and the interface is a React + TypeScript app built with Tailwind and shadcn/ui, with Zustand holding the search state. The index, chunks and metadata are persisted to disk, so documents survive a server restart."
+  ],
+  "features": [
+   [
+    "Semantic search",
+    "Finds passages by meaning using MiniLM embeddings and FAISS vector search, not keyword matching."
+   ],
+   [
+    "PDF and text upload",
+    "pdfplumber extracts text from PDFs; plain text files go straight into the pipeline."
+   ],
+   [
+    "Smart chunking",
+    "Documents are split into roughly 500-word chunks so each embedding stays focused on one idea."
+   ],
+   [
+    "Source-aware results",
+    "Every hit shows its similarity score and the document it came from."
+   ],
+   [
+    "Text cleaning",
+    "Control characters and extraction noise are stripped before embedding."
+   ],
+   [
+    "Persistent index",
+    "FAISS index, chunks and metadata are saved to disk and reloaded on startup."
+   ]
+  ],
+  "flow": [
+   [
+    "Upload and extract",
+    "A PDF or TXT file is posted to the FastAPI /upload route. pdfplumber reads each page, and the text is cleaned of form-feed characters and encoding junk."
+   ],
+   [
+    "Chunk",
+    "The cleaned text is split into chunks of about 500 words, so a retrieved chunk is large enough to answer a question and small enough to stay on topic."
+   ],
+   [
+    "Embed",
+    "Each chunk is encoded by the all-MiniLM-L6-v2 SentenceTransformers model into a 384-dimensional float32 vector."
+   ],
+   [
+    "Index",
+    "Vectors are added to a FAISS flat index. Chunks and per-chunk metadata (id, source file, upload time, word count) are stored alongside it."
+   ],
+   [
+    "Retrieve",
+    "A question is embedded with the same model, and FAISS returns the top-K nearest chunks by vector distance."
+   ],
+   [
+    "Synthesize",
+    "Results are deduplicated and the most relevant sentences are stitched into a short summary, returned to the React UI with scores and sources."
+   ]
+  ],
+  "decisions": [
+   [
+    "Local embeddings instead of a hosted API",
+    "MiniLM runs on CPU, costs nothing per query and keeps document text on the machine. That matters when the documents are resumes or private research notes."
+   ],
+   [
+    "FAISS flat index",
+    "At the scale of a personal document set, exact search is fast enough and has no tuning knobs. It can be swapped for an IVF or HNSW index as the corpus grows."
+   ],
+   [
+    "Chunk-level metadata",
+    "Storing the source and upload time with every chunk is what makes results traceable, and it makes deleting a document a metadata filter plus an index rebuild."
+   ],
+   [
+    "Retrieval separated from generation",
+    "The retrieval layer returns structured results first. A language model can later be added on top to write the final answer without changing the index or the API."
+   ]
+  ],
+  "challenges": [
+   [
+    "Messy PDF text",
+    "PDFs often extract with stray control characters and broken lines that distort embeddings. A cleaning pass runs before chunking so the vectors reflect the content, not the layout."
+   ],
+   [
+    "Deleting from a vector index",
+    "A flat FAISS index cannot remove single vectors. Deleting a document removes its chunks and metadata, then re-encodes the remaining chunks to rebuild a consistent index."
+   ],
+   [
+    "Duplicate results",
+    "Overlapping content can return near-identical chunks. Results are deduplicated before display so the top results are distinct."
+   ]
+  ],
+  "reference": {
+   "title": "API surface",
+   "head": [
+    "Route",
+    "Purpose"
+   ],
+   "rows": [
+    [
+     "POST /upload",
+     "Extract, chunk, embed and index a document"
+    ],
+    [
+     "POST /query",
+     "Embed a question, search FAISS, return ranked chunks and a summary"
+    ],
+    [
+     "GET /documents",
+     "List stored chunks with their metadata"
+    ],
+    [
+     "DELETE /delete/{id}",
+     "Remove a document and rebuild the index"
+    ]
+   ]
+  },
+  "next": [
+   "Query several PDFs at once and rank across the whole library",
+   "OCR for scanned pages with Tesseract",
+   "A language model on top of retrieval to write a fluent, cited answer",
+   "User accounts and cloud storage for documents"
+  ]
+ },
+ "ai-blood-report-analyzer": {
+  "kind": "Full-stack machine learning application",
+  "facts": [
+   [
+    "Type",
+    "ML-assisted report interpretation"
+   ],
+   [
+    "Stack",
+    "React, Express, Python, scikit-learn, MongoDB"
+   ],
+   [
+    "Data",
+    "About 7,200 labelled CBC records"
+   ],
+   [
+    "Status",
+    "Shipped, open source"
+   ]
+  ],
+  "concepts": [
+   "Supervised classification",
+   "scikit-learn",
+   "Feature engineering",
+   "Node to Python bridge",
+   "JWT auth",
+   "MongoDB"
+  ],
+  "overview": [
+   "A blood report is a table of numbers most people cannot read. The AI Blood Report Analyzer takes the values from a Complete Blood Count (CBC), runs them through a trained scikit-learn classifier, and returns an interpretation of the likely hematological profile on a clear results page.",
+   "The model was trained on a public hematology dataset of roughly 7,200 labelled CBC records, using 16 features: gender, age, hemoglobin, RBC, WBC, platelets, lymphocytes, monocytes, hematocrit, MCV, MCH, MCHC, RDW, PDW, MPV and PCT. The dataset covers conditions such as anemia of chronic disease.",
+   "The system is split by responsibility. A React and Tailwind form collects the values, an Express server validates and orchestrates, and a Python process loads the pickled model and returns a prediction. Signed-in users also get their past reports saved to MongoDB."
+  ],
+  "features": [
+   [
+    "CBC entry form",
+    "A structured form for the 16 inputs the model needs, with collapsible sections."
+   ],
+   [
+    "ML interpretation",
+    "A trained scikit-learn classifier returns a diagnosis-style label for the values."
+   ],
+   [
+    "Results page",
+    "Shows the prediction next to the hematological profile that produced it."
+   ],
+   [
+    "Accounts",
+    "Sign up and log in with JWT-protected routes."
+   ],
+   [
+    "Report history",
+    "Signed-in users get every analysis saved and listed in their profile."
+   ],
+   [
+    "Guest mode",
+    "Analysis works without an account; saving only happens when you are signed in."
+   ]
+  ],
+  "flow": [
+   [
+    "Enter values",
+    "The React form collects CBC values and the patient's gender and age."
+   ],
+   [
+    "Normalize",
+    "The Express /analyze route converts every field to a number and encodes gender as 1 or 0."
+   ],
+   [
+    "Hand off to Python",
+    "Node spawns predict.py as a child process and streams the JSON in over stdin."
+   ],
+   [
+    "Predict",
+    "predict.py loads the pickled model, maps the form fields to the model's feature order, builds a DataFrame and runs predict. A label encoder, if present, decodes the class."
+   ],
+   [
+    "Respond",
+    "The prediction goes back as JSON. Errors from the Python process are caught and returned as a clean failure instead of a crash."
+   ],
+   [
+    "Save",
+    "If the request carries a valid Bearer token, the input and prediction are stored in MongoDB for that user."
+   ]
+  ],
+  "decisions": [
+   [
+    "Keep the model in Python, the app in Node",
+    "scikit-learn and pandas are the right tools for the model, while Express is the right tool for auth, validation and the API. A child process joins the two without a second service to deploy."
+   ],
+   [
+    "Stdin and stdout as the contract",
+    "Passing JSON over stdin and reading JSON from stdout keeps the model script testable on its own and has no ports or serialization framework to maintain."
+   ],
+   [
+    "Optional authentication",
+    "The analyzer is useful on first visit. The token is only checked to decide whether to save, so nobody has to sign up to try it."
+   ],
+   [
+    "Explicit feature mapping",
+    "Form field names are mapped to the model's training column names in one place, so a renamed input cannot silently feed the model in the wrong order."
+   ]
+  ],
+  "challenges": [
+   [
+    "Crossing the language boundary",
+    "Spawning Python per request needs careful handling of stdout, stderr and exit codes. Failures are surfaced as structured errors, and the interpreter command is configurable per platform."
+   ],
+   [
+    "Input hygiene",
+    "Report values arrive as strings, sometimes blank. Everything is parsed to numbers before it reaches the model, so a bad field becomes a handled case instead of a crash."
+   ],
+   [
+    "Responsible framing",
+    "A model output is not a diagnosis. The results page presents it as an interpretation to discuss with a clinician."
+   ]
+  ],
+  "reference": {
+   "title": "Model inputs",
+   "head": [
+    "Group",
+    "Features"
+   ],
+   "rows": [
+    [
+     "Patient",
+     "Gender, Age"
+    ],
+    [
+     "Red cells",
+     "Hb, RBC, HCT, MCV, MCH, MCHC, RDW"
+    ],
+    [
+     "White cells",
+     "WBC, Lymphocytes, Monocytes"
+    ],
+    [
+     "Platelets",
+     "PLATELETS, PDW, MPV, PCT"
+    ]
+   ]
+  },
+  "next": [
+   "Show which values pushed the prediction, for example with feature importances",
+   "Flag each value against its reference range, adjusted for age and gender",
+   "Upload a PDF report and extract the values with OCR",
+   "Trend charts across a user's saved reports"
+  ]
+ },
+ "job-recommendation-system": {
+  "kind": "NLP and information retrieval",
+  "facts": [
+   [
+    "Type",
+    "Resume to job matching"
+   ],
+   [
+    "Stack",
+    "Python, NLP, web scraping"
+   ],
+   [
+    "Timeline",
+    "April to June 2025"
+   ],
+   [
+    "Status",
+    "Built"
+   ]
+  ],
+  "concepts": [
+   "Text embeddings",
+   "Cosine similarity",
+   "Web scraping",
+   "Ranking",
+   "Keyword extraction"
+  ],
+  "overview": [
+   "Job boards make you do the matching: open a listing, read it, compare it to your resume, repeat. This project flips that around. You provide a resume, the system compares it with a pool of scraped job listings, and returns the listings ranked by how well they fit.",
+   "The pipeline has three stages. Scrapers collect listings and normalize them into title, company, location and description. The resume is parsed to plain text and cleaned. Both sides are turned into vectors with NLP, and similarity search ranks every listing against the resume."
+  ],
+  "features": [
+   [
+    "Resume parsing",
+    "Pulls clean text out of a resume so skills and experience can be compared."
+   ],
+   [
+    "Listing scraper",
+    "Collects job listings into a normalized structure."
+   ],
+   [
+    "Similarity ranking",
+    "Scores each listing against the resume with vector similarity."
+   ],
+   [
+    "Skill overlap",
+    "Shows which skills in a listing are already covered by the resume."
+   ],
+   [
+    "Ranked shortlist",
+    "Returns the best matches first instead of a raw list."
+   ]
+  ],
+  "flow": [
+   [
+    "Scrape",
+    "Listings are collected and normalized to a common schema, with duplicates dropped."
+   ],
+   [
+    "Clean",
+    "Resume and listing text is lowercased and stripped of boilerplate and stop words."
+   ],
+   [
+    "Vectorize",
+    "Both are converted to vectors so meaning, not exact wording, is compared."
+   ],
+   [
+    "Score",
+    "Cosine similarity ranks every listing against the resume."
+   ],
+   [
+    "Explain",
+    "Top matches are shown with the skills they share with the resume."
+   ]
+  ],
+  "decisions": [
+   [
+    "Similarity over keyword filters",
+    "A resume that says 'built REST services' should match a listing that asks for 'API development'. Vector similarity handles that where exact keywords fail."
+   ],
+   [
+    "Normalize before scoring",
+    "Listings come in many shapes. A single schema keeps the scoring code independent of where a listing was scraped."
+   ],
+   [
+    "Show the why",
+    "A ranked list is more trustworthy when it shows the overlap behind each score."
+   ]
+  ],
+  "challenges": [
+   [
+    "Inconsistent listing pages",
+    "Every site structures listings differently, so scraping is isolated from scoring and can be extended one source at a time."
+   ],
+   [
+    "Noisy resume text",
+    "Columns, icons and bullet characters distort extracted text. Cleaning runs before vectorizing so layout does not affect the score."
+   ]
+  ],
+  "next": [
+   "Fine-tuned embeddings for job-specific vocabulary",
+   "Feedback signals so saved and dismissed listings improve ranking",
+   "Scheduled scraping with expiry of stale listings",
+   "A web interface for upload and browsing"
+  ]
+ },
+ "codecollab": {
+  "kind": "Real-time systems",
+  "facts": [
+   [
+    "Type",
+    "Collaborative code editor"
+   ],
+   [
+    "Stack",
+    "Flask-SocketIO, Redis, PostgreSQL"
+   ],
+   [
+    "Timeline",
+    "September 2025"
+   ],
+   [
+    "Status",
+    "Built"
+   ]
+  ],
+  "concepts": [
+   "WebSockets",
+   "Pub/sub",
+   "Redis",
+   "Operational sync",
+   "Presence",
+   "Persistence"
+  ],
+  "overview": [
+   "CodeCollab is a shared code editor where several people work on the same file at once and see each other's changes as they type. It exists to remove the usual friction of pair programming remotely: pasting snippets, taking turns, and working from stale copies.",
+   "Every keystroke batch is sent as a socket event to a Flask-SocketIO server and fanned out to everyone in the room. Redis holds the live document state and pub/sub channels, so the server can run as several processes and still keep all clients in sync. PostgreSQL stores the durable record: users, rooms and saved snapshots."
+  ],
+  "features": [
+   [
+    "Live editing",
+    "Changes appear for every participant within moments."
+   ],
+   [
+    "Rooms",
+    "Each session is isolated by a room code you can share."
+   ],
+   [
+    "Presence",
+    "See who is in the room and where their cursor is."
+   ],
+   [
+    "Language modes",
+    "Syntax highlighting per language."
+   ],
+   [
+    "Snapshots",
+    "Document state is saved to PostgreSQL so a session can be reopened."
+   ]
+  ],
+  "flow": [
+   [
+    "Join",
+    "A client connects over Socket.IO and joins a room."
+   ],
+   [
+    "Load",
+    "The server returns the current document from Redis, falling back to the latest PostgreSQL snapshot."
+   ],
+   [
+    "Edit",
+    "Local edits are sent as small events and applied optimistically in the editor."
+   ],
+   [
+    "Broadcast",
+    "The server applies the event to the Redis document and publishes it to the room."
+   ],
+   [
+    "Persist",
+    "Snapshots are written to PostgreSQL on an interval and when the last person leaves."
+   ]
+  ],
+  "decisions": [
+   [
+    "Redis for live state",
+    "Reads and writes happen on every edit, so the hot path stays in memory. PostgreSQL is only touched for durable saves."
+   ],
+   [
+    "Redis pub/sub between workers",
+    "It lets the Socket.IO server scale beyond a single process without clients missing each other's edits."
+   ],
+   [
+    "Small events, not whole documents",
+    "Sending only the change keeps bandwidth low and latency stable as files grow."
+   ]
+  ],
+  "challenges": [
+   [
+    "Concurrent edits",
+    "Two people can edit the same line at once. The design orders events on the server so every client converges on the same text."
+   ],
+   [
+    "Reconnects",
+    "A dropped connection must not lose work. Clients re-join the room and resync from the server's current state."
+   ]
+  ],
+  "next": [
+   "CRDT-based merging for conflict-free offline edits",
+   "Per-user undo history",
+   "Run code in a sandbox and share the output",
+   "Authentication and permissioned rooms"
+  ]
+ },
+ "real-time-collaborative-drawing-canvas": {
+  "kind": "Real-time systems",
+  "facts": [
+   [
+    "Type",
+    "Multi-user drawing board"
+   ],
+   [
+    "Stack",
+    "Node.js, ws, vanilla JS, Canvas"
+   ],
+   [
+    "Timeline",
+    "About 2.5 days"
+   ],
+   [
+    "Status",
+    "Shipped, open source"
+   ]
+  ],
+  "concepts": [
+   "WebSockets",
+   "HTML5 Canvas",
+   "Room isolation",
+   "Global undo/redo",
+   "Latency measurement",
+   "Last-writer-wins"
+  ],
+  "overview": [
+   "A shared canvas where several people draw at the same time. Open a room link, pick a brush, and everyone in the room sees your strokes appear live, along with your cursor, name and colour.",
+   "The server is Node.js using native WebSockets via the ws package. It keeps an isolated state per room: connected users, an ordered history of strokes and a redo stack. The client is plain JavaScript on an HTML5 Canvas, with no framework and no build step. It was designed and shipped in about two and a half days."
+  ],
+  "features": [
+   [
+    "Live drawing",
+    "Brush, eraser, colours and widths sync across the room as you draw."
+   ],
+   [
+    "Live cursors",
+    "Every participant's cursor shows with their name and colour."
+   ],
+   [
+    "Global undo and redo",
+    "Undo and redo apply to the shared canvas for everyone."
+   ],
+   [
+    "Rooms",
+    "Each room is isolated by a code, so boards never mix."
+   ],
+   [
+    "Performance panel",
+    "FPS and round-trip latency are shown on screen."
+   ],
+   [
+    "Touch support",
+    "A finger works as the brush on mobile."
+   ]
+  ],
+  "flow": [
+   [
+    "Register",
+    "The client opens a WebSocket and registers with its id, name, colour and room code."
+   ],
+   [
+    "Draw locally",
+    "Strokes render immediately on the local canvas, so drawing feels instant."
+   ],
+   [
+    "Send segments",
+    "Line segments stream to the server as small JSON messages."
+   ],
+   [
+    "Broadcast",
+    "The server relays them to the other clients in the same room only."
+   ],
+   [
+    "Commit",
+    "On stroke end the full stroke is stored in the room history."
+   ],
+   [
+    "Undo and redo",
+    "The server moves strokes between history and a redo stack and rebroadcasts the canvas state."
+   ]
+  ],
+  "decisions": [
+   [
+    "Segment streaming with local rendering",
+    "Drawing locally and syncing remotely hides network latency from the person drawing."
+   ],
+   [
+    "Server-authoritative history",
+    "A single ordered history per room makes undo, redo and late joiners straightforward. A joining client receives the full state."
+   ],
+   [
+    "Native WebSockets instead of a wrapper",
+    "The protocol is small, so the ws package keeps the dependency footprint and message overhead low."
+   ],
+   [
+    "Last-writer-wins",
+    "It is the simplest conflict model that works for drawing, where overlapping strokes rarely need to be merged."
+   ]
+  ],
+  "challenges": [
+   [
+    "Keeping undo consistent",
+    "Undo is global, so the server owns the history and rebroadcasts it. Every client always renders the same canvas."
+   ],
+   [
+    "Measuring latency honestly",
+    "The client pings the server every 3 seconds with a timestamp and measures the round trip, so the number on screen is real."
+   ],
+   [
+    "Cursor traffic",
+    "Cursor positions are frequent but disposable. They are broadcast without being stored, so they never grow the history."
+   ]
+  ],
+  "reference": {
+   "title": "WebSocket protocol",
+   "head": [
+    "Message",
+    "Purpose"
+   ],
+   "rows": [
+    [
+     "register",
+     "Join a room with id, name and colour"
+    ],
+    [
+     "draw-segment",
+     "Stream a line segment"
+    ],
+    [
+     "stroke",
+     "Commit a finished stroke"
+    ],
+    [
+     "cursor",
+     "Share cursor position"
+    ],
+    [
+     "undo / redo",
+     "Change the shared history"
+    ],
+    [
+     "update-canvas",
+     "Server sends the full state"
+    ],
+    [
+     "ping / pong",
+     "Round-trip latency"
+    ]
+   ]
+  },
+  "next": [
+   "Persistent boards in a database",
+   "Per-user undo instead of global",
+   "Session replay",
+   "CRDT-based merging and stroke compression"
+  ]
+ },
+ "fileforge": {
+  "kind": "Backend systems",
+  "facts": [
+   [
+    "Type",
+    "File-sharing platform"
+   ],
+   [
+    "Stack",
+    "Go, PostgreSQL, goroutines"
+   ],
+   [
+    "Timeline",
+    "January to February 2026"
+   ],
+   [
+    "Status",
+    "Built"
+   ]
+  ],
+  "concepts": [
+   "Chunked uploads",
+   "Resumable transfers",
+   "Goroutines",
+   "Worker pools",
+   "Checksums",
+   "Metadata store"
+  ],
+  "overview": [
+   "Large uploads fail in the worst way: at 95%, with nothing saved. FileForge treats a file as a set of chunks, so an interrupted transfer picks up where it stopped instead of starting again.",
+   "The server is written in Go. The client splits a file into fixed-size chunks and uploads them independently, in parallel. The server writes each chunk as it arrives, records progress in PostgreSQL, and assembles the final file once every chunk is present and verified."
+  ],
+  "features": [
+   [
+    "Resumable uploads",
+    "Ask the server which chunks it has and send only the missing ones."
+   ],
+   [
+    "Parallel chunks",
+    "Several chunks upload at once for higher throughput."
+   ],
+   [
+    "Integrity checks",
+    "Each chunk and the final file are verified with a checksum."
+   ],
+   [
+    "Share links",
+    "Completed files get a link for download."
+   ],
+   [
+    "Progress tracking",
+    "Per-upload state lives in PostgreSQL and can be queried at any time."
+   ]
+  ],
+  "flow": [
+   [
+    "Initiate",
+    "The client declares file name, size and chunk size, and the server creates an upload session."
+   ],
+   [
+    "Chunk",
+    "The file is split into pieces on the client."
+   ],
+   [
+    "Upload",
+    "Chunks are sent concurrently, each with its index and checksum."
+   ],
+   [
+    "Record",
+    "The server stores each chunk and marks it received in PostgreSQL."
+   ],
+   [
+    "Resume",
+    "After a failure the client asks for the session status and sends only missing chunks."
+   ],
+   [
+    "Assemble",
+    "When all chunks are present, the server verifies and merges them, then stores the file metadata."
+   ]
+  ],
+  "decisions": [
+   [
+    "Go and goroutines",
+    "Handling many concurrent chunk uploads is what Go's goroutines and I/O model are good at, with low memory per connection."
+   ],
+   [
+    "Upload sessions in PostgreSQL",
+    "Progress has to survive a server restart, so the record of which chunks exist lives in a database and not in memory."
+   ],
+   [
+    "Idempotent chunk endpoints",
+    "Re-sending a chunk is safe, which makes retries simple for the client."
+   ]
+  ],
+  "challenges": [
+   [
+    "Partial and duplicate chunks",
+    "Retries mean the same chunk can arrive twice. Writes are keyed by session and index, so a duplicate overwrites safely."
+   ],
+   [
+    "Abandoned uploads",
+    "Sessions that never finish leave chunks on disk. A cleanup job expires them after a time limit."
+   ]
+  ],
+  "next": [
+   "Object storage backends such as S3",
+   "Expiring and password-protected share links",
+   "Per-user quotas and authentication",
+   "Deduplication by content hash"
+  ]
+ },
+ "wholesale-medicine-management-system": {
+  "kind": "Full-stack database application",
+  "facts": [
+   [
+    "Type",
+    "Wholesale marketplace and inventory"
+   ],
+   [
+    "Stack",
+    "React, Express, MySQL"
+   ],
+   [
+    "Roles",
+    "Buyer and Seller"
+   ],
+   [
+    "Status",
+    "Shipped, open source"
+   ]
+  ],
+  "concepts": [
+   "Relational design",
+   "Foreign keys",
+   "Role-based flows",
+   "Transactions",
+   "REST API",
+   "Inventory"
+  ],
+  "overview": [
+   "A marketplace where medicine sellers list stock and buyers place wholesale orders. It was built as a database-first project, so the relational schema is the centre of the design and the app is built around it.",
+   "There are two user roles with separate sign-up, login and home screens. Sellers create and edit products with price and quantity. Buyers browse a seller's products, buy, and see their purchase history. Every purchase writes a transaction and its line items, and decrements stock."
+  ],
+  "features": [
+   [
+    "Two roles",
+    "Buyers and sellers have their own accounts, logins and dashboards."
+   ],
+   [
+    "Product management",
+    "Sellers add and edit products with price and stock."
+   ],
+   [
+    "Browse by seller",
+    "Buyers see the products a seller offers."
+   ],
+   [
+    "Orders",
+    "Placing an order records a transaction with line items."
+   ],
+   [
+    "Stock updates",
+    "Quantities decrease as orders complete."
+   ],
+   [
+    "Transaction history",
+    "Both sides can review past transactions."
+   ]
+  ],
+  "flow": [
+   [
+    "Sign up",
+    "A buyer or seller account is created in its own table."
+   ],
+   [
+    "List",
+    "A seller adds products linked to the seller by a foreign key."
+   ],
+   [
+    "Browse",
+    "A buyer queries products joined to the seller's details."
+   ],
+   [
+    "Order",
+    "A transaction row is created with buyer, seller and amount."
+   ],
+   [
+    "Itemize",
+    "Each product bought becomes a transaction_details row with product and quantity."
+   ],
+   [
+    "Reconcile",
+    "Product quantities are updated to reflect the sale."
+   ]
+  ],
+  "decisions": [
+   [
+    "Normalized schema",
+    "Buyers, sellers, products, transactions and transaction_details are separate tables joined by foreign keys, so data is stored once and constraints protect integrity."
+   ],
+   [
+    "Header and line-item split",
+    "An order is a transaction plus detail rows, which allows many products per order and clean reporting per product."
+   ],
+   [
+    "Model classes per table",
+    "Each table has its own model with the SQL in one place, which keeps routes short and queries easy to find."
+   ]
+  ],
+  "challenges": [
+   [
+    "Keeping stock correct",
+    "An order touches several tables. Writes are ordered so a sale cannot leave transactions and stock out of step."
+   ],
+   [
+    "Parameterized queries",
+    "Every query uses placeholders, so user input never gets concatenated into SQL."
+   ]
+  ],
+  "reference": {
+   "title": "Core tables",
+   "head": [
+    "Table",
+    "Holds"
+   ],
+   "rows": [
+    [
+     "buyers, sellers",
+     "Account details for each role"
+    ],
+    [
+     "products",
+     "Name, price, quantity, seller_id"
+    ],
+    [
+     "transactions",
+     "buyer_id, seller_id, amount, created_at"
+    ],
+    [
+     "transaction_details",
+     "transaction_id, product_id, quantity"
+    ]
+   ]
+  },
+  "next": [
+   "Hash passwords and move sessions to tokens",
+   "Wrap each order in a database transaction",
+   "Expiry dates and batch numbers for medicines",
+   "Low-stock alerts and sales reports"
+  ]
+ },
+ "battlegrid": {
+  "kind": "Game and graphics programming",
+  "facts": [
+   [
+    "Type",
+    "Turn-based strategy game"
+   ],
+   [
+    "Stack",
+    "C++, SDL2, A*"
+   ],
+   [
+    "Timeline",
+    "June to August 2025"
+   ],
+   [
+    "Status",
+    "Built"
+   ]
+  ],
+  "concepts": [
+   "A* pathfinding",
+   "Fog of war",
+   "Turn order",
+   "Game loop",
+   "Line of sight",
+   "Tile maps"
+  ],
+  "overview": [
+   "BattleGrid is a tactical, turn-based game on a tile grid. You command units across a map you can only partly see, move them into position, and fight enemies you discover along the way.",
+   "It is written in C++ with SDL2 for windowing, input and rendering. The interesting parts are algorithmic: A* finds paths around obstacles, a visibility pass decides which tiles are revealed or hidden each turn, and a turn manager decides who acts next."
+  ],
+  "features": [
+   [
+    "Grid movement",
+    "Units move across tiles, with terrain and obstacles respected."
+   ],
+   [
+    "A* pathfinding",
+    "Finds the cheapest route and shows reachable tiles."
+   ],
+   [
+    "Fog of war",
+    "Tiles outside any unit's sight are hidden."
+   ],
+   [
+    "Turn-based combat",
+    "Units take turns to move and attack."
+   ],
+   [
+    "Hit points",
+    "Health bars track damage on every unit."
+   ]
+  ],
+  "flow": [
+   [
+    "Load map",
+    "Tiles, terrain costs and starting units are loaded into the grid."
+   ],
+   [
+    "Select",
+    "The player picks a unit and the game highlights its reachable tiles."
+   ],
+   [
+    "Path",
+    "A* calculates the route to the chosen tile."
+   ],
+   [
+    "Move and reveal",
+    "The unit walks the path and sight is recomputed after each step."
+   ],
+   [
+    "Resolve",
+    "Attacks are resolved and health is updated."
+   ],
+   [
+    "End turn",
+    "The turn manager passes control to the next side."
+   ]
+  ],
+  "decisions": [
+   [
+    "A* with a Manhattan heuristic",
+    "On a 4-direction grid it is admissible, so paths are optimal and the search stays small."
+   ],
+   [
+    "Three visibility states",
+    "Tiles are hidden, explored or visible. Explored tiles stay on screen, dimmed, so the map remembers what you found."
+   ],
+   [
+    "Fixed-step game loop",
+    "Game logic updates on a fixed step and rendering runs independently, so behaviour does not depend on frame rate."
+   ]
+  ],
+  "challenges": [
+   [
+    "Recomputing visibility cheaply",
+    "Sight only needs updating for units that moved, and only within their view radius, so each step stays inexpensive."
+   ],
+   [
+    "Pathing around other units",
+    "Occupied tiles count as blocked during a search and are re-checked when the unit actually moves."
+   ]
+  ],
+  "next": [
+   "Enemy AI built on the same pathfinding",
+   "Line-of-sight blocked by walls",
+   "Unit classes with different abilities",
+   "Save and load for matches"
+  ]
+ },
+ "connection-manager": {
+  "kind": "Data structures and algorithms",
+  "facts": [
+   [
+    "Type",
+    "Social graph console app"
+   ],
+   [
+    "Stack",
+    "C++, graphs"
+   ],
+   [
+    "Focus",
+    "Relationship modelling"
+   ],
+   [
+    "Status",
+    "Shipped, open source"
+   ]
+  ],
+  "concepts": [
+   "Graph theory",
+   "Adjacency list",
+   "Graph traversal",
+   "Hash sets",
+   "Set intersection",
+   "Shortest path"
+  ],
+  "overview": [
+   "Connection Manager models a small social network in C++. People are nodes and friendships are edges, and the program answers the questions a social app needs to answer: who is connected, how far apart are two people, and who do they both know.",
+   "Users register through the console and the program makes sure usernames are unique, suggesting a numbered alternative when a name is taken. Friendships are stored as an undirected graph, and queries such as degrees of separation and mutual friends are answered by traversing that graph and intersecting hash sets."
+  ],
+  "features": [
+   [
+    "Registration",
+    "Creates users and avoids duplicate usernames."
+   ],
+   [
+    "Friend management",
+    "Add and remove connections between users."
+   ],
+   [
+    "Mutual friends",
+    "Finds the common friends of two or more users."
+   ],
+   [
+    "Connection depth",
+    "Calculates how many steps separate two users."
+   ],
+   [
+    "User deletion",
+    "Removing a user also removes them from everyone's friend list."
+   ]
+  ],
+  "flow": [
+   [
+    "Register",
+    "A new user is added, with a suggested name if theirs is taken."
+   ],
+   [
+    "Connect",
+    "A friendship adds an edge in both directions."
+   ],
+   [
+    "Traverse",
+    "Connection search walks the graph from one user towards another with a visited set to avoid loops."
+   ],
+   [
+    "Intersect",
+    "Mutual friends are the intersection of each user's friend set."
+   ],
+   [
+    "Update",
+    "Deleting a user removes every edge that touches them."
+   ]
+  ],
+  "decisions": [
+   [
+    "Adjacency list",
+    "Most users have few friends compared with the user count, so storing neighbours per user uses less memory than a matrix and iterates faster."
+   ],
+   [
+    "Hash sets for set operations",
+    "Intersections of friend lists run in time proportional to the smaller list."
+   ],
+   [
+    "Visited set during traversal",
+    "It stops infinite loops in cyclic friendship graphs and keeps the search linear in nodes plus edges."
+   ]
+  ],
+  "challenges": [
+   [
+    "Cycles in the graph",
+    "Friends of friends loop back on themselves, so every traversal tracks visited users."
+   ],
+   [
+    "Consistent deletion",
+    "Friendships are two-way, so removing a user means cleaning both directions. Otherwise dangling references remain."
+   ]
+  ],
+  "next": [
+   "Weighted edges with Dijkstra's shortest path",
+   "Minimum spanning tree with Prim's algorithm",
+   "Friend recommendations based on mutual connections",
+   "Graph visualization and persistent storage"
+  ]
+ }
+}

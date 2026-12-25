@@ -1,156 +1,407 @@
 {
-  "updated": "2026-12-25T07:45:16.575Z",
-  "publicRepoCount": 9,
+  "updated": "2026-12-25T08:35:15.930Z",
+  "publicRepoCount": 25,
   "repos": [
     {
-      "name": "kaus-thetaa.github.io",
-      "description": "Kaustubh Chaturvedi: ML, software and embedded systems portfolio",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "pushed_at": "2026-12-25T06:10:41Z",
-      "url": "https://github.com/kaus-thetaa/kaus-thetaa.github.io",
-      "archived": false,
-      "latestCommit": {
-        "message": "Update public GitHub activity",
-        "date": "2026-12-25T06:10:40Z",
-        "url": "https://github.com/kaus-thetaa/kaus-thetaa.github.io/commit/e932afd61882a67fe48cb95d03d103a39a2857ff",
-        "repo": "kaus-thetaa.github.io"
-      }
-    },
-    {
-      "name": "kaus-thetaa",
+      "name": "Barca-Morethanahack",
       "description": null,
       "language": "Python",
       "topics": [],
       "stars": 0,
-      "pushed_at": "2026-12-24T11:34:52Z",
-      "url": "https://github.com/kaus-thetaa/kaus-thetaa",
+      "pushed_at": "2026-11-14T19:31:08Z",
+      "url": "https://github.com/akhilofindia/Barca-Morethanahack",
       "archived": false,
       "latestCommit": {
-        "message": "chore: refresh LeetCode isometric graphs",
-        "date": "2026-12-24T11:34:51Z",
-        "url": "https://github.com/kaus-thetaa/kaus-thetaa/commit/e0836a08a899d8095f0abfe6e0651f95e3a36083",
-        "repo": "kaus-thetaa"
+        "message": "Updated Readme",
+        "date": "2026-11-14T19:31:07Z",
+        "url": "https://github.com/akhilofindia/Barca-Morethanahack/commit/ef2047c05479f3686dea8d5a63f813d9c8b72f87",
+        "repo": "Barca-Morethanahack"
       }
     },
     {
-      "name": "nightly-tracker",
-      "description": "A phone-first tracker for habits, to-dos, focus time, and weekly planning, with optional Google Sheets sync.",
+      "name": "truck-router",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-10-11T15:00:46Z",
+      "url": "https://github.com/akhilofindia/truck-router",
+      "archived": false,
+      "latestCommit": {
+        "message": "Updated readme",
+        "date": "2026-10-11T15:00:46Z",
+        "url": "https://github.com/akhilofindia/truck-router/commit/8e3b4b36d3a4d0c31421f2116022635007ddc0bf",
+        "repo": "truck-router"
+      }
+    },
+    {
+      "name": "geo-routing",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-10-11T14:04:15Z",
+      "url": "https://github.com/akhilofindia/geo-routing",
+      "archived": false,
+      "latestCommit": {
+        "message": "Clarify the map caption so it describes comparing routes by wind, rain, and snow.",
+        "date": "2026-10-11T14:04:13Z",
+        "url": "https://github.com/akhilofindia/geo-routing/commit/6fc6bd38f8b201ef3f3d543c519c06e3c851b4aa",
+        "repo": "geo-routing"
+      }
+    },
+    {
+      "name": "Image-gps-tracker",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-09-17T14:56:44Z",
+      "url": "https://github.com/akhilofindia/Image-gps-tracker",
+      "archived": false,
+      "latestCommit": {
+        "message": "Initial commit: PhotoMap personal photo location heatmap",
+        "date": "2026-09-17T14:56:39Z",
+        "url": "https://github.com/akhilofindia/Image-gps-tracker/commit/2d745555b751efba844333cc78174f5c5a65e647",
+        "repo": "Image-gps-tracker"
+      }
+    },
+    {
+      "name": "temphbd",
+      "description": null,
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-08-20T19:18:45Z",
+      "url": "https://github.com/akhilofindia/temphbd",
+      "archived": false,
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2026-08-20T19:18:44Z",
+        "url": "https://github.com/akhilofindia/temphbd/commit/751add932685d121ae862d67aca156033e2110ad",
+        "repo": "temphbd"
+      }
+    },
+    {
+      "name": "AI-Blood-report-analyzer",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-05-07T18:36:50Z",
+      "url": "https://github.com/akhilofindia/AI-Blood-report-analyzer",
+      "archived": false,
+      "latestCommit": {
+        "message": "feat: add PDF download and simplify login flow without role requirement",
+        "date": "2026-05-07T18:36:43Z",
+        "url": "https://github.com/akhilofindia/AI-Blood-report-analyzer/commit/97c2fe4a4d64392749ae6ca4c060ea90a67be175",
+        "repo": "AI-Blood-report-analyzer"
+      }
+    },
+    {
+      "name": "tngrm-front",
+      "description": null,
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-04-12T18:37:31Z",
+      "url": "https://github.com/akhilofindia/tngrm-front",
+      "archived": false,
+      "latestCommit": null
+    },
+    {
+      "name": "Finance-Data-Processing-and-Access-Control",
+      "description": null,
       "language": "JavaScript",
       "topics": [],
       "stars": 0,
-      "pushed_at": "2026-12-23T17:36:34Z",
-      "url": "https://github.com/kaus-thetaa/nightly-tracker",
+      "pushed_at": "2026-04-05T09:42:16Z",
+      "url": "https://github.com/akhilofindia/Finance-Data-Processing-and-Access-Control",
       "archived": false,
       "latestCommit": {
-        "message": "Add private outreach sheet shortcut to Career",
-        "date": "2026-12-23T17:36:31Z",
-        "url": "https://github.com/kaus-thetaa/nightly-tracker/commit/a53105a968372d3bc893e6a87382ae6ecaefeaab",
-        "repo": "nightly-tracker"
+        "message": "chore: add enriched office-themed demo data",
+        "date": "2026-04-05T09:42:14Z",
+        "url": "https://github.com/akhilofindia/Finance-Data-Processing-and-Access-Control/commit/a0a8434fc44d6c07e3edcd656f9c1b3508da80b4",
+        "repo": "Finance-Data-Processing-and-Access-Control"
       }
     },
     {
-      "name": "stockbin",
-      "description": "Searchable cabinet inventory with compartment maps, backed by Google Sheets and Apps Script.",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "pushed_at": "2026-12-17T06:35:54Z",
-      "url": "https://github.com/kaus-thetaa/stockbin",
-      "archived": false,
-      "latestCommit": {
-        "message": "docs: clarify StockBin walkthrough and setup requirements",
-        "date": "2026-12-17T06:35:54Z",
-        "url": "https://github.com/kaus-thetaa/stockbin/commit/677fd60b94a2073b129b41e82c07be486f38b821",
-        "repo": "stockbin"
-      }
-    },
-    {
-      "name": "digicam",
-      "description": "One-button ESP32-CAM camera prototype with an OLED menu and JPEG capture to microSD.",
-      "language": "C++",
-      "topics": [],
-      "stars": 1,
-      "pushed_at": "2026-12-15T03:51:34Z",
-      "url": "https://github.com/kaus-thetaa/digicam",
-      "archived": false,
-      "latestCommit": {
-        "message": "Polish DigiCam README and clarify prototype status",
-        "date": "2026-12-15T03:51:33Z",
-        "url": "https://github.com/kaus-thetaa/digicam/commit/ddfa0dca7eeec84c2541ea72d82a3449b8f94fbe",
-        "repo": "digicam"
-      }
-    },
-    {
-      "name": "zanskar",
-      "description": "main site backend",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "pushed_at": "2026-12-06T05:06:40Z",
-      "url": "https://github.com/kaus-thetaa/zanskar",
-      "archived": false,
-      "latestCommit": {
-        "message": "docs: add project setup and editor guidance",
-        "date": "2026-12-06T05:06:34Z",
-        "url": "https://github.com/kaus-thetaa/zanskar/commit/e9441ef265ec292534244642c5bffd9d1ac54d6a",
-        "repo": "zanskar"
-      }
-    },
-    {
-      "name": "thrustmit-inventory",
+      "name": "Dodge-ai",
       "description": null,
-      "language": "HTML",
+      "language": "JavaScript",
       "topics": [],
       "stars": 0,
-      "pushed_at": "2026-07-25T12:29:13Z",
-      "url": "https://github.com/kaus-thetaa/thrustmit-inventory",
-      "archived": false,
-      "latestCommit": {
-        "message": "Add initial index.html for Avionics Inventory",
-        "date": "2026-07-25T12:29:12Z",
-        "url": "https://github.com/kaus-thetaa/thrustmit-inventory/commit/51fc394d1a0ec38727dfa5ad26c32bacc076656c",
-        "repo": "thrustmit-inventory"
-      }
-    },
-    {
-      "name": "ai-os",
-      "description": "Offline AI layer over the Windows file system natural language search, summarization, and organization powered by a local LLM.",
-      "language": "Python",
-      "topics": [],
-      "stars": 1,
-      "pushed_at": "2026-07-14T06:25:17Z",
-      "url": "https://github.com/kaus-thetaa/ai-os",
-      "archived": false,
-      "latestCommit": {
-        "message": "docs: rewrite readme with full feature list, architecture, and demo gif",
-        "date": "2026-07-14T06:25:11Z",
-        "url": "https://github.com/kaus-thetaa/ai-os/commit/e12dada4527ecf8978335984d05b0b5831c7d52b",
-        "repo": "ai-os"
-      }
-    },
-    {
-      "name": "IMU_Auto_HAL",
-      "description": "A bare-metal, object-oriented C++ Hardware Abstraction Layer (HAL) for auto-detecting and reading I2C IMUs (MPU6050 & ICM) on Arduino.",
-      "language": "C++",
-      "topics": [],
-      "stars": 0,
-      "pushed_at": "2026-02-22T13:29:38Z",
-      "url": "https://github.com/kaus-thetaa/IMU_Auto_HAL",
+      "pushed_at": "2026-03-24T22:05:42Z",
+      "url": "https://github.com/akhilofindia/Dodge-ai",
       "archived": false,
       "latestCommit": {
         "message": "Update README.md",
-        "date": "2026-02-22T13:29:37Z",
-        "url": "https://github.com/kaus-thetaa/IMU_Auto_HAL/commit/9945c1063d7fa846af63ec98319b69403e1fc277",
-        "repo": "IMU_Auto_HAL"
+        "date": "2026-03-24T22:05:42Z",
+        "url": "https://github.com/akhilofindia/Dodge-ai/commit/f824132e1d9f1c6ed5b44b1effae913f1ef49500",
+        "repo": "Dodge-ai"
+      }
+    },
+    {
+      "name": "StreamEngine",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2026-02-26T16:44:02Z",
+      "url": "https://github.com/akhilofindia/StreamEngine",
+      "archived": false,
+      "latestCommit": {
+        "message": "Live link added to README.md",
+        "date": "2026-02-26T16:43:53Z",
+        "url": "https://github.com/akhilofindia/StreamEngine/commit/7a6fbea0afb370aec970a0d7edff370b558c842a",
+        "repo": "StreamEngine"
+      }
+    },
+    {
+      "name": "CF-REWIND",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-12-30T05:40:04Z",
+      "url": "https://github.com/akhilofindia/CF-REWIND",
+      "archived": false,
+      "latestCommit": {
+        "message": "update footer text and homepage content",
+        "date": "2025-12-30T05:39:58Z",
+        "url": "https://github.com/akhilofindia/CF-REWIND/commit/7d104d9c27d2fefd103ed866343c025c59dd43b0",
+        "repo": "CF-REWIND"
+      }
+    },
+    {
+      "name": "Real-Time-Collaborative-Drawing-Canvas",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-11-10T08:07:43Z",
+      "url": "https://github.com/akhilofindia/Real-Time-Collaborative-Drawing-Canvas",
+      "archived": false,
+      "latestCommit": {
+        "message": "Updated room URLs in README.md",
+        "date": "2025-11-10T08:07:43Z",
+        "url": "https://github.com/akhilofindia/Real-Time-Collaborative-Drawing-Canvas/commit/92033c7d970298d32a9fe61938903c23f1ad9667",
+        "repo": "Real-Time-Collaborative-Drawing-Canvas"
+      }
+    },
+    {
+      "name": "Codeforces-solution",
+      "description": null,
+      "language": "C++",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-11-08T18:18:16Z",
+      "url": "https://github.com/akhilofindia/Codeforces-solution",
+      "archived": false,
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2025-11-08T18:18:16Z",
+        "url": "https://github.com/akhilofindia/Codeforces-solution/commit/ddc87501ebc70c353240a7727021a59b7a831b7e",
+        "repo": "Codeforces-solution"
+      }
+    },
+    {
+      "name": "deep-researcher-agent",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-09-21T09:09:14Z",
+      "url": "https://github.com/akhilofindia/deep-researcher-agent",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update README.md",
+        "date": "2025-09-21T08:59:45Z",
+        "url": "https://github.com/akhilofindia/deep-researcher-agent/commit/8f9b3d32c0fc1740bc40c9353120bde0e19b7871",
+        "repo": "deep-researcher-agent"
+      }
+    },
+    {
+      "name": "Dynamic-form",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-04-29T07:47:07Z",
+      "url": "https://github.com/akhilofindia/Dynamic-form",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update README.md",
+        "date": "2025-04-29T07:47:07Z",
+        "url": "https://github.com/akhilofindia/Dynamic-form/commit/7dfb3575e299f7cfc909bc00e83ad55a64f4393d",
+        "repo": "Dynamic-form"
+      }
+    },
+    {
+      "name": "doc-finder",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-04-25T13:15:32Z",
+      "url": "https://github.com/akhilofindia/doc-finder",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update SearchBar.tsx",
+        "date": "2025-04-25T13:15:31Z",
+        "url": "https://github.com/akhilofindia/doc-finder/commit/f3e31f77965c74de9f0a7b604dd54fe59a3cc8ac",
+        "repo": "doc-finder"
+      }
+    },
+    {
+      "name": "BookBuzz",
+      "description": null,
+      "language": "Java",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-02-04T05:06:44Z",
+      "url": "https://github.com/akhilofindia/BookBuzz",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update README.md",
+        "date": "2025-02-04T05:06:44Z",
+        "url": "https://github.com/akhilofindia/BookBuzz/commit/d6c69b25cfa381740170819d36454f87048ab722",
+        "repo": "BookBuzz"
+      }
+    },
+    {
+      "name": "Connection-manager",
+      "description": null,
+      "language": "C++",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-02-03T19:38:04Z",
+      "url": "https://github.com/akhilofindia/Connection-manager",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update README.md",
+        "date": "2025-02-03T19:38:04Z",
+        "url": "https://github.com/akhilofindia/Connection-manager/commit/d25c4539ef60353af32e86375b835f7036b9d300",
+        "repo": "Connection-manager"
+      }
+    },
+    {
+      "name": "Emart-web-application",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-02-03T17:10:15Z",
+      "url": "https://github.com/akhilofindia/Emart-web-application",
+      "archived": false,
+      "latestCommit": {
+        "message": "files",
+        "date": "2025-02-03T17:10:07Z",
+        "url": "https://github.com/akhilofindia/Emart-web-application/commit/2273f93dd363aeb255e559925285da317ccd50ef",
+        "repo": "Emart-web-application"
+      }
+    },
+    {
+      "name": "Wholesale-medicine-management-system",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 1,
+      "pushed_at": "2025-02-02T10:20:59Z",
+      "url": "https://github.com/akhilofindia/Wholesale-medicine-management-system",
+      "archived": false,
+      "latestCommit": {
+        "message": "first commit",
+        "date": "2025-02-02T10:20:58Z",
+        "url": "https://github.com/akhilofindia/Wholesale-medicine-management-system/commit/98b13ea1c0477608c7f8667264ae4b081761c9c7",
+        "repo": "Wholesale-medicine-management-system"
+      }
+    },
+    {
+      "name": "MemorymanagementSimulator",
+      "description": null,
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-02-01T08:01:17Z",
+      "url": "https://github.com/akhilofindia/MemorymanagementSimulator",
+      "archived": false,
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2025-02-01T08:01:15Z",
+        "url": "https://github.com/akhilofindia/MemorymanagementSimulator/commit/5d166e21dedc6635654cacb0f13fcdaca251509c",
+        "repo": "MemorymanagementSimulator"
+      }
+    },
+    {
+      "name": "CF-Friends-Submission-master",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-01-30T15:22:29Z",
+      "url": "https://github.com/akhilofindia/CF-Friends-Submission-master",
+      "archived": false,
+      "latestCommit": {
+        "message": "Initial commit",
+        "date": "2025-01-30T15:22:06Z",
+        "url": "https://github.com/akhilofindia/CF-Friends-Submission-master/commit/4981f9a34cbcbccaaf900965d8908a73dece7a1c",
+        "repo": "CF-Friends-Submission-master"
+      }
+    },
+    {
+      "name": "Heart-Disease-prediction",
+      "description": "Heart Disease prediction for advance predicting the chances of getting heart disease",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2025-01-29T18:17:42Z",
+      "url": "https://github.com/akhilofindia/Heart-Disease-prediction",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update and rename LICENSE to Details",
+        "date": "2025-01-29T18:17:41Z",
+        "url": "https://github.com/akhilofindia/Heart-Disease-prediction/commit/5ec76797a4cde7c229a8c166bb3303ca53792caf",
+        "repo": "Heart-Disease-prediction"
+      }
+    },
+    {
+      "name": "DSA-LAB",
+      "description": null,
+      "language": "C",
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2023-11-10T17:28:18Z",
+      "url": "https://github.com/akhilofindia/DSA-LAB",
+      "archived": false,
+      "latestCommit": {
+        "message": "Add files via upload",
+        "date": "2023-11-10T17:28:18Z",
+        "url": "https://github.com/akhilofindia/DSA-LAB/commit/5a5937cd3b3b9d75bd17be05770648c8e250d670",
+        "repo": "DSA-LAB"
+      }
+    },
+    {
+      "name": "akhilofindia",
+      "description": "My personal respository",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "pushed_at": "2023-06-13T18:03:08Z",
+      "url": "https://github.com/akhilofindia/akhilofindia",
+      "archived": false,
+      "latestCommit": {
+        "message": "Update README.md",
+        "date": "2023-06-13T18:03:08Z",
+        "url": "https://github.com/akhilofindia/akhilofindia/commit/eff25aa71a6a7c04970dde3deb5a2e7b097397e3",
+        "repo": "akhilofindia"
       }
     }
   ],
   "latestCommit": {
-    "message": "Add private outreach sheet shortcut to Career",
-    "date": "2026-12-23T17:36:31Z",
-    "url": "https://github.com/kaus-thetaa/nightly-tracker/commit/a53105a968372d3bc893e6a87382ae6ecaefeaab",
-    "repo": "nightly-tracker"
+    "message": "Updated Readme",
+    "date": "2026-11-14T19:31:07Z",
+    "url": "https://github.com/akhilofindia/Barca-Morethanahack/commit/ef2047c05479f3686dea8d5a63f813d9c8b72f87",
+    "repo": "Barca-Morethanahack"
   }
 }

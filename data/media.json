@@ -1,47 +1,30 @@
 {
-  "publicationStatus": "Owner authorized selected photographs for publication on 24 November 2026.",
+  "publicationStatus": "Photographs extracted from Akhil Raj — Profile & Portfolio Data, 25 December 2026.",
   "images": [
     {
       "file": "assets/photos/portrait.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
+      "source": "PDF portrait used on the About section and the ASCII silhouette",
       "temporary": false,
-      "width": 1200,
-      "height": 1600
+      "width": 400,
+      "height": 400
     },
     {
-      "file": "assets/photos/aiesec-team.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
+      "file": "assets/photos/hackathon.webp",
+      "source": "PDF photograph from an international hackathon",
       "temporary": false,
-      "width": 1600,
-      "height": 900
+      "width": 457,
+      "height": 723,
+      "alt": "Akhil Raj working with a teammate at an international hackathon",
+      "caption": "At an international hackathon, with a team and a deadline."
     },
     {
-      "file": "assets/photos/thrustmit-rocket.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
+      "file": "assets/photos/cybersecurity.webp",
+      "source": "PDF photograph from a cybersecurity event",
       "temporary": false,
-      "width": 1600,
-      "height": 1200
-    },
-    {
-      "file": "assets/photos/thrustmit-team.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
-      "temporary": false,
-      "width": 1600,
-      "height": 1200
-    },
-    {
-      "file": "assets/photos/coding-workspace.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
-      "temporary": false,
-      "width": 1600,
-      "height": 2134
-    },
-    {
-      "file": "assets/photos/hardware-lab.webp",
-      "source": "Owner supplied photograph, 24 November 2026",
-      "temporary": false,
-      "width": 1600,
-      "height": 2134
+      "width": 1080,
+      "height": 1318,
+      "alt": "Akhil Raj on stage at a cybersecurity event",
+      "caption": "On stage at a cybersecurity event."
     }
   ]
 }

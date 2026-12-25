@@ -6,8 +6,11 @@ import {startConstellation} from './constellation.js?v=portfolio-polish-1';
 import {requestFrame as requestAnimationFrame,motion as reduced,ambientMotion} from './frame.js?v=portfolio-polish-1';
 import {installWorkTools} from './interactions.js?v=portfolio-polish-1';
 import {installPortraitReveal} from './portrait-reveal.js?v=1';
-import {installPalette} from './palette.js?v=depth';
-import {installHeadings, installSilhouette, installPhotos} from './editorial.js?v=3';
+import {installHeadings, installSilhouette, installPhotos} from './editorial.js?v=7';
+
+if (['127.0.0.1', '::1', '[::1]'].includes(location.hostname)) {
+  location.replace(`${location.protocol}//localhost${location.port ? `:${location.port}` : ''}${location.pathname}${location.search}${location.hash}`);
+}
 
 const portrait = document.querySelector('.about-portrait');
 if (portrait) {
@@ -29,7 +32,6 @@ if (portrait) {
 }
 const hero = document.querySelector('.hero-stage');
 if (hero) {
-  installPalette(document.querySelector('#lab'), ambientMotion);
   installHeadings(ambientMotion);
   installSilhouette(ambientMotion);
   installPhotos();
@@ -175,7 +177,7 @@ const sculpture=document.querySelector('#sculpture');
 if(sculpture)startSculpture(sculpture,ambientMotion);
 const constellation=document.querySelector('#constellation');if(constellation)startConstellation(constellation,ambientMotion);
 
-const revealTargets=[...document.querySelectorAll('.intro-columns, .section-heading > p, .work-intro, .work-item, .code-frame, .syntax-top, .journey-entry, .team-photo, .beyond-links > a, .now-section > *, .contact-top, .contact-bottom')];
+const revealTargets=[...document.querySelectorAll('.intro-columns, .section-heading > p, .work-intro, .work-item, .code-frame, .syntax-top, .journey-entry, .now-section > *, .contact-top, .contact-bottom')];
 if(revealTargets.length&&'IntersectionObserver' in window){
   let projectOrder=0;
   revealTargets.forEach(target=>{
@@ -309,10 +311,9 @@ if(journey){
 const time=document.querySelector('#local-time');if(time)time.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}).format(new Date())+' IST';
 
 async function populateRemoteContent(){
-const [profile,github]=await Promise.all([getJSON('data/profile.json',{}),getJSON('data/github.json',{repos:[]})]);
+const profile=await getJSON('data/profile.json',{});
 const nowMount=document.querySelector('#now-content');
 if(nowMount){const now=await getNow(profile.nowCsvUrl);if(now.items?.length){nowMount.replaceChildren();const item=now.items[0],title=document.createElement('strong'),status=document.createElement('p');title.textContent=item.title;status.textContent=item.status;nowMount.append(title,status);}}
-const latest=document.querySelector('#latest-commit');if(latest&&github.latestCommit){latest.href=safeURL(github.latestCommit.url)||profile.github;latest.querySelector('span').textContent=`Latest public commit · ${github.latestCommit.repo}`;latest.querySelector('strong').textContent=github.latestCommit.message;}
 const formMount=document.querySelector('#contact-form-mount');
 if(formMount && profile.contactEndpoint && safeURL(profile.contactEndpoint)){
   formMount.innerHTML='<form class="contact-form"><label for="sender-name">Name</label><input id="sender-name" name="name" autocomplete="name" required maxlength="100"><label for="sender-email">Email</label><input id="sender-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="sender-message">Message</label><textarea id="sender-message" name="message" required minlength="10" maxlength="4000"></textarea><div class="honeypot" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><p class="small">Your name, email and message are sent to my private inbox spreadsheet so I can reply.</p><button type="submit">Send message</button><p class="form-status" role="status"></p></form>';
@@ -401,6 +402,22 @@ document.querySelectorAll('[data-gallery]').forEach(gallery=>{
   };
   gallery.querySelector('[data-gallery-prev]').addEventListener('click',()=>show(current-1));
   gallery.querySelector('[data-gallery-next]').addEventListener('click',()=>show(current+1));
+  gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); show(current-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); show(current+1); }
+  });
+  let swipeX = null;
+  gallery.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse') return;
+    swipeX = event.clientX;
+  });
+  gallery.addEventListener('pointerup', event => {
+    if (swipeX === null) return;
+    const delta = event.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(delta) < 40) return;
+    show(current + (delta < 0 ? 1 : -1));
+  });
 });
 
 const surpriseTrigger = document.querySelector('#open-surprise');
@@ -427,9 +444,15 @@ if (surpriseTrigger && surpriseDialog) {
     if (request) return;
     const frame = document.createElement('iframe');
     request = frame;
-    frame.title = 'Rick Astley music video';
-    frame.src = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1&rel=0';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.title = 'Rick Astley - Never Gonna Give You Up';
+    const embed = new URL('https://www.youtube.com/embed/dQw4w9WgXcQ');
+    embed.searchParams.set('autoplay', '1');
+    embed.searchParams.set('playsinline', '1');
+    embed.searchParams.set('rel', '0');
+    embed.searchParams.set('enablejsapi', '1');
+    embed.searchParams.set('origin', location.origin);
+    frame.src = embed.href;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
     frame.inert = true;
@@ -456,7 +479,7 @@ if (surpriseTrigger && surpriseDialog) {
     }
     frame.addEventListener('load', () => finish(true), {once: true});
     frame.addEventListener('error', () => finish(false), {once: true});
-    deadline = setTimeout(() => finish(false), 10000);
+    deadline = setTimeout(() => finish(false), 20000);
     mount.replaceChildren(frame);
   }
   surpriseTrigger.addEventListener('click', () => surpriseDialog.showModal());

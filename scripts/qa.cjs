@@ -38,22 +38,6 @@ const mlProjects=projects.filter(project=>project.category.includes('ML')).lengt
  const codeCard=page.locator('.code-sheet'),tilted=await codeCard.evaluate(el=>getComputedStyle(el).transform);
  await codeCard.hover();await page.waitForTimeout(900);
  assert.notEqual(await codeCard.evaluate(el=>getComputedStyle(el).transform),tilted);
- const lab=page.locator('#lab');
- await lab.scrollIntoViewIfNeeded();
- await lab.locator('[data-view="cloud"] canvas').waitFor();
- await lab.getByRole('slider').press('End');
- assert.equal(await lab.getByRole('slider').getAttribute('aria-valuetext'),'60 degrees');
- await lab.getByRole('button',{name:'Depth map'}).click();
- await lab.getByRole('button',{name:'K-means'}).click();
- for (const count of [8,4,16,32]) {
-   await lab.getByRole('button',{name:String(count),exact:true}).click();
-   await page.waitForFunction(n=>document.querySelectorAll('.palette-chips span').length===n && !document.querySelector('#lab').classList.contains('processing'),count);
-   const colors=await lab.locator('canvas').evaluate(canvas=>{
-     const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-     return new Set(new Uint32Array(pixels.buffer)).size;
-   });
-   assert.equal(colors,count);
- }
  await page.locator('#syntax-title').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.syntax-stage').classList.contains('is-in-view'));
  const ascii=page.locator('.ascii-toggle');
@@ -99,8 +83,8 @@ const mlProjects=projects.filter(project=>project.category.includes('ML')).lengt
  assert.match(await page.locator('#surprise-video iframe').getAttribute('src'),/youtube-nocookie\.com/);
  await page.getByRole('button',{name:'Close surprise'}).click();
  await page.waitForFunction(()=>document.querySelector('#surprise-video iframe')===null);
- await page.getByRole('link',{name:'Case study: DigiCam',exact:true}).click();
- assert.match(await page.title(),/DigiCam/);
+ await page.getByRole('link',{name:'Case study: Deep Researcher Agent',exact:true}).click();
+ assert.match(await page.title(),/Deep Researcher Agent/);
  for(const width of [320,360,390,768,1024,1440,1920]){
   await page.setViewportSize({width,height:900});await page.goto('http://127.0.0.1:8000/',{waitUntil:'networkidle'});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${width}`);

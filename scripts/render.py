@@ -4,31 +4,30 @@ import json, html, re
 
 ROOT = Path(__file__).resolve().parent.parent
 ESC = html.escape
-profile = json.loads((ROOT / 'data/profile.json').read_text())
-projects = json.loads((ROOT / 'data/projects.json').read_text())['projects']
-projects += json.loads((ROOT / 'data/project-additions.json').read_text())['projects']
-timeline = json.loads((ROOT / 'data/timeline.json').read_text())
+profile = json.loads((ROOT / 'data/profile.json').read_text(encoding='utf-8'))
+projects = json.loads((ROOT / 'data/projects.json').read_text(encoding='utf-8'))['projects']
+projects += json.loads((ROOT / 'data/project-additions.json').read_text(encoding='utf-8'))['projects']
+_details_path = ROOT / 'data/case-details.json'
+details = json.loads(_details_path.read_text(encoding='utf-8')) if _details_path.exists() else {}
+for _p in projects:
+    _p.update(details.get(_p['slug'], {}))
+timeline = json.loads((ROOT / 'data/timeline.json').read_text(encoding='utf-8'))
 if any(not p.get('confirmed') or '[verify]' in json.dumps(p) for p in projects):
     raise SystemExit('Confirm or remove unverified projects before rendering.')
 
 def write(path, text):
     dest = ROOT / path
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(text)
+    dest.write_text(text, encoding='utf-8')
 
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 def link(url, label, cls=''):
     return f'<a class="{cls}" href="{ESC(url)}" rel="noopener">{ESC(label)}{ARROW}</a>'
 
-SITE_URL = 'https://kaus-thetaa.github.io'
-ASSET_VERSION = 'portfolio-polish-1'
+SITE_URL = 'https://akhilofindia.github.io'
+ASSET_VERSION = 'akhil-bonus-track-1'
 SOCIAL_IMAGE_ALTS = {
-    'og.jpg': 'Kaustubh Chaturvedi, machine learning and software. Portfolio and selected work.',
-    'ai-os-og.jpg': 'AI-OS project preview',
-    'ground-station-og.jpg': 'Ground Station project preview',
-    'orbit-gesture-studio-og.jpg': 'ORBIT Gesture Studio project preview',
-    'raceline-ai-og.jpg': 'RACELINE AI project preview',
-    'veilrelay-og.jpg': 'VeilRelay project preview',
+    'og.jpg': 'Akhil Raj, full-stack and AI software engineer. Portfolio and selected work.',
 }
 
 def head(title, description, path='/', image='og.jpg', *, noindex=False):
@@ -44,6 +43,8 @@ def head(title, description, path='/', image='og.jpg', *, noindex=False):
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(['127.0.0.1','::1','[::1]'].includes(location.hostname))location.replace(location.protocol+'//localhost'+(location.port?':'+location.port:'')+location.pathname+location.search+location.hash)</script>
 <meta name="theme-color" content="#111215">
 <meta name="color-scheme" content="dark">
 <title>{ESC(title)}</title>
@@ -66,7 +67,7 @@ def head(title, description, path='/', image='og.jpg', *, noindex=False):
 <meta name="twitter:description" content="{ESC(description)}">
 <meta name="twitter:image" content="{image_url}">
 <meta name="twitter:image:alt" content="{image_alt}">
-<link rel="icon" href="/assets/favicon.svg?v=kc" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.svg?v=ar" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/motion-settings.js?v={ASSET_VERSION}"></script>
 <link rel="stylesheet" href="/css/tokens.css?v={ASSET_VERSION}">
@@ -76,10 +77,11 @@ def head(title, description, path='/', image='og.jpg', *, noindex=False):
 </head><body><a class="skip-link" href="#main">Skip to content</a>{case_code}'''
 
 def nav():
-    return f'''<header class="site-header shell"><a class="brand" href="/" aria-label="KC — Kaustubh Chaturvedi home">K<span>C</span><span class="brand-dot">.</span></a><span class="header-location">Independent mind.<br>Manipal, India <span id="local-time"></span></span><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#network">Map</a><a href="/#journey">Journey</a><a href="/#contact">Let’s talk {ARROW}</a></nav></header>'''
+    initials = ''.join(part[0] for part in profile['displayName'].split()[:2])
+    return f'''<header class="site-header shell"><a class="brand" href="/" aria-label="{ESC(initials)} — {ESC(profile['displayName'])} home">{ESC(initials[0])}<span>{ESC(initials[1])}</span><span class="brand-dot">.</span></a><span class="header-location">Full-stack &amp; AI.<br>{ESC(profile['location'])} <span id="local-time"></span></span><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#network">Map</a><a href="/#journey">Journey</a><a href="/#contact">Let’s talk {ARROW}</a></nav></header>'''
 
 def footer():
-    return f'''<footer class="site-footer shell"><div><span>Kaustubh Chaturvedi</span><span>Made with curiosity & code.</span><button class="surprise-trigger" id="open-surprise" type="button">One more thing?</button></div><div>{link(profile['zanskar'],'Zanskar')}{link(profile['github'],'GitHub')}<a href="#main">Back to top {ARROW}</a></div></footer><dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-title"><div class="surprise-dialog__top"><span>Bonus track / no redirects</span><button class="surprise-close" id="close-surprise" type="button" aria-label="Close surprise">×</button></div><div class="surprise-dialog__content"><div class="surprise-poster" aria-hidden="true"><span>♪</span><span>unexpected<br>but not unwelcome</span><i></i></div><div><h2 id="surprise-title">You found the<br><em>bonus track.</em></h2><p>Stay right here. The work will still be waiting when you get back.</p><button class="progress-button" id="play-surprise" type="button"><span>Play bonus track</span></button><p id="bonus-status" class="bonus-status" role="status"></p><div class="surprise-video" id="surprise-video" hidden><div class="bonus-player"></div><div class="video-shimmer" aria-hidden="true"></div></div></div></div></dialog><script type="module" src="/js/app.js?v={ASSET_VERSION}-safari"></script></body></html>'''
+    return f'''<footer class="site-footer shell"><div><span>{ESC(profile['displayName'])}</span><span>Made with curiosity & code.</span><button class="surprise-trigger" id="open-surprise" type="button">One more thing?</button></div><div>{link(profile['codeforces'],'Codeforces')}{link(profile['github'],'GitHub')}<a href="#main">Back to top {ARROW}</a></div></footer><dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-title"><div class="surprise-dialog__top"><span>Bonus track / no redirects</span><button class="surprise-close" id="close-surprise" type="button" aria-label="Close surprise">×</button></div><div class="surprise-dialog__content"><div class="surprise-poster" aria-hidden="true"><span>♪</span><span>unexpected<br>but not unwelcome</span><i></i></div><div><h2 id="surprise-title">You found the<br><em>bonus track.</em></h2><p>Stay right here. The work will still be waiting when you get back.</p><button class="progress-button" id="play-surprise" type="button"><span>Play bonus track</span></button><p id="bonus-status" class="bonus-status" role="status"></p><div class="surprise-video" id="surprise-video" hidden><div class="bonus-player"></div><div class="video-shimmer" aria-hidden="true"></div></div></div></div></dialog><script type="module" src="/js/app.js?v={ASSET_VERSION}-safari"></script></body></html>'''
 
 def project_image(slug):
     return ROOT/'assets/projects'/f'{slug}.png'
@@ -87,7 +89,7 @@ def project_image(slug):
 def artwork(p):
     slug=p['slug']
     if project_image(slug).is_file():
-        extras={'digicam':['digicam-code','digicam-display'],'stockbin':['stockbin-sheet']}.get(slug,[])
+        extras={}.get(slug,[])
         return f'<div class="project-art product-screen"><img src="/assets/projects/{slug}.png" alt="{ESC(p["title"])} project screenshot or prototype" loading="lazy"></div>'+('' if not extras else '<div class="project-evidence">'+''.join(f'<img src="/assets/projects/{name}.png" alt="{ESC(name.replace("-"," "))} development evidence" loading="lazy">' for name in extras)+'</div>')
     labels=''.join(f'<span>{ESC(s)}</span>' for s in p['diagram'])
     if slug=='ai-os':
@@ -102,32 +104,29 @@ def artwork(p):
         art='''<div class="plotter-interface" aria-hidden="true"><div class="plotter-top"><span>THRUSTMIT / TELEMETRY</span><span>SIMULATED SIGNAL <i></i></span></div><div class="plotter-readouts"><div><span>ALTITUDE</span><strong>1,284<span>m</span></strong></div><div><span>VELOCITY</span><strong>46.8<span>m/s</span></strong></div><div><span>FLIGHT STATE</span><strong>COAST</strong></div></div><svg class="plotter-chart" viewBox="0 0 760 220" fill="none"><path d="M0 180h760M0 125h760M0 70h760M80 0v220M230 0v220M380 0v220M530 0v220M680 0v220" stroke="currentColor" opacity=".12"/><path d="M0 176C66 176 77 165 118 168S180 155 224 160 273 120 316 136 372 102 416 113 464 70 512 86 570 44 608 54 661 28 760 18" stroke="currentColor" stroke-width="2"/><path d="M0 176C66 176 77 165 118 168S180 155 224 160 273 120 316 136 372 102 416 113 464 70 512 86 570 44 608 54 661 28 760 18V220H0Z" fill="currentColor" opacity=".07"/></svg><div class="plotter-bottom"><span>DISPLAY</span><span>TELEMETRY</span><span>MOTOR TEST</span><span>FILTERS</span></div></div>'''
     else:
         art='''<div class="ground-art" aria-hidden="true"><div class="ground-label"><span>Acquire.</span><span>Understand.</span><span>Act.</span></div><svg viewBox="0 0 900 300" fill="none"><path d="M0 150h900M0 75h900M0 225h900M150 0v300M300 0v300M450 0v300M600 0v300M750 0v300" stroke="currentColor" opacity=".12"/><path d="M0 235h90l18-15 18 20 22-55 22 48 23-130 24 112 22-48 22 24 20-75 25 65 20-132 20 90 25-72 25 80 26-43 25 75 30-30 25 39 30-19 25 48 32-20 30 43 25-15 25 25h130" stroke="currentColor" stroke-width="2"/></svg><strong>Signal to system.</strong></div>'''
-    return f'<div class="project-art art-{slug}">{art}<div class="art-caption"><span>{ESC(p.get("visualLabel","Concept study"))}</span><span>{ESC(p["title"])}</span></div></div>'
+        default_label={'shipping':'Shipped build','building':'In progress'}.get(p.get('status'),'Concept study')
+    return f'<div class="project-art art-{slug}">{art}<div class="art-caption"><span>{ESC(p.get("visualLabel",default_label))}</span><span>{ESC(p["title"])}</span></div></div>'
 
 def project_field(project):
-    return next(field for field in ('ML', 'Flight', 'Embedded', 'Software') if field in project['category'])
+    return next(field for field in ('AI', 'Systems', 'Software') if field in project['category'])
 
 def project_markup():
     output=[]
-    featured=['ai-os','digicam','stockbin']
+    featured=['deep-researcher-agent','real-time-collaborative-drawing-canvas','connection-manager']
     priority={slug:index for index,slug in enumerate(featured)}
     ordered_projects=sorted(projects,key=lambda p: priority.get(p['slug'],len(featured)))
     for p in ordered_projects:
         slug=p['slug']
         layout='work-lead' if slug==featured[0] else 'work-feature' if slug in priority else 'work-compact'
-        description={
-            'ai-os': 'I paired sentence embeddings and ChromaDB with Phi-3 Mini to search and summarize files offline. You review file changes before they happen.',
-        }.get(slug, p['subtitle'])
+        description=p['built'] if layout=='work-lead' else p['subtitle']
         project_links=[link(p['repoUrl'],'View repository')]
         if p.get('demo'):
             project_links.insert(0,link(p['demo'],'Live demo'))
         if layout=='work-lead':
             project_links.insert(0,link(f'/projects/{slug}/','Read case study','work-case-link'))
         actions=''.join(project_links)
-        status='In progress' if p.get('status')=='building' else 'Ready to explore'
+        status={'shipping':'Shipped','building':'In progress'}.get(p.get('status'),'Ready to explore')
         media=f'''<a class="work-media" href="/projects/{p['slug']}/" aria-label="Explore {ESC(p['title'])}">{artwork(p)}<span class="media-open" aria-hidden="true"><span>Case study</span>{ARROW}</span></a>'''
-        if slug == 'ai-os':
-            media=Template((ROOT/'templates/search-trace.html').read_text()).substitute(media=media)
         output.append(f'''<article class="work-item {layout}" data-project="{ESC(slug)}" data-field="{project_field(p)}" data-categories="{' '.join(p['category'])}">{media}<div class="work-meta"><div><span class="work-category"><span>{' / '.join(p['category'])}</span> <i>·</i> {status}</span><h3><a href="/projects/{p['slug']}/">{ESC(p['title'])}</a></h3></div><p>{ESC(description)}</p></div><div class="work-actions">{actions}<button class="project-save" type="button" aria-label="Save {ESC(p['title'])}" title="Save {ESC(p['title'])}" aria-pressed="false" hidden><span class="save-heart" aria-hidden="true"></span></button></div></article>''')
     return ''.join(output)
 
@@ -145,86 +144,24 @@ def timeline_markup():
         entries=[]
         for entry in group['entries']:
             if not entry.get('confirmed') or '[verify]' in json.dumps(entry): continue
-            e={k:ESC(str(v)) for k,v in entry.items()}
+            e={k:ESC(str(v)) for k,v in entry.items() if not isinstance(v, (list, dict)) and v is not None}
             ongoing=entry['end'] is None
-            folder=re.sub(r'[^a-z0-9]+','-',entry['organization'].lower()+'-'+entry['role'].lower()).strip('-')
-            media_dir=ROOT/'assets'/'journey'/folder
-            media_dir.mkdir(parents=True,exist_ok=True)
-            files=sorted(p for p in media_dir.iterdir() if p.suffix.lower() in ['.jpg','.jpeg','.png','.webp','.mp4'])
-            image_items=[]
-            for item in entry.get('gallery',[]):
-                image_items.append({
-                    'src':f'/assets/photos/{item["photo"]}.webp',
-                    'alt':item['alt'],
-                    'caption':item['caption'],
-                    'width':int(item['width']),
-                    'height':int(item['height']),
-                })
-            film_items=[]
-            for media_file in files:
-                src='/'+media_file.relative_to(ROOT).as_posix()
-                if media_file.suffix.lower()=='.mp4':
-                    if not film_items:
-                        caption=re.sub(r'^\d+[-_. ]*','',media_file.stem).replace('-',' ').replace('_',' ').title().replace('Irec','IREC')
-                        film_items.append({'src':src,'caption':caption})
-                else:
-                    image_items.append({
-                        'src':src,
-                        'alt':f'{entry["organization"]} — {media_file.stem.replace("-"," ").replace("_"," ")}',
-                        'caption':media_file.stem.replace('-',' ').replace('_',' ').title(),
-                    })
-            if not image_items and entry.get('photo'):
-                image_items.append({
-                    'src':f'/assets/photos/{e["photo"]}.webp',
-                    'alt':e['photoAlt'],
-                    'caption':e['photoCaption'],
-                    'width':1600,
-                    'height':1200 if entry['photo']=='thrustmit-rocket' else 900,
-                })
-
-            def image_markup(item):
-                dimensions=f' width="{item["width"]}" height="{item["height"]}"' if item.get('width') and item.get('height') else ''
-                return f'<img src="{ESC(item["src"])}" alt="{ESC(item["alt"])}"{dimensions} loading="lazy" decoding="async">'
-
-            photo=''
-            if len(image_items)==1:
-                item=image_items[0]
-                photo=f'<figure class="journey-photo"><div class="journey-slide-frame">{image_markup(item)}</div><figcaption>{ESC(item["caption"])}</figcaption></figure>'
-            elif image_items:
-                slides=''.join(
-                    f'''<figure class="journey-slide{' is-active' if index==0 else ''}" data-slide="{index}" aria-hidden="{'false' if index==0 else 'true'}"><div class="journey-slide-frame">{image_markup(item)}</div><figcaption>{ESC(item["caption"])}</figcaption></figure>'''
-                    for index,item in enumerate(image_items)
-                )
-                photo=f'''<div class="journey-gallery" data-gallery aria-label="{ESC(entry["organization"])} photographs"><div class="journey-slides">{slides}</div><div class="gallery-controls"><span class="gallery-count" aria-live="polite">01 / {len(image_items):02d}</span><div><button type="button" data-gallery-prev aria-label="Previous photograph">←</button><button type="button" data-gallery-next aria-label="Next photograph">→</button></div></div></div>'''
-
-            films=''.join(
-                f'''<figure class="journey-film"><div class="journey-film-track" data-film-track><div class="journey-film-stage"><video class="scroll-film" src="{ESC(item["src"])}" controls muted playsinline preload="none" {'poster="/assets/photos/irec-launch-poster.webp"' if entry['organization']=='thrustMIT' else ''} aria-label="{ESC(entry["organization"])} launch film"></video><div class="film-scrub-ui" hidden><span>Scroll to follow the launch</span><button type="button" data-film-play>Play launch</button></div></div></div><figcaption>{ESC(item["caption"])}</figcaption></figure>'''
-                for item in film_items
-            )
-            media=photo+films
-            if entry['organization']=='thrustMIT' and films:
-                workbench={'src':'/assets/photos/hardware-lab.webp','alt':'Laptop and development boards on an electronics workbench','width':1600,'height':2134}
-                media=f'''<div class="launch-story" id="thrustmit-launch">
-                  <figure class="launch-still">{image_markup(workbench)}<figcaption><strong>At the workbench</strong> Embedded systems testing with the code, breadboards and development boards together.</figcaption></figure>
-                  <h5>Liftoff at IREC</h5>
-                  {films}
-                  <figure class="launch-still"><img src="/assets/photos/thrustmit-rocket.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Kaustubh holding the thrustMIT Vyom rocket at a campus display"><figcaption><strong>With Vyom</strong> At a thrustMIT display.</figcaption></figure>
-                  <details class="launch-gallery"><summary>More thrustMIT photos</summary>{photo}</details>
-                </div>'''
-            if entry.get('moments'):
-                thumbs = ''.join(
-                    f'<a href="/assets/photos/{ESC(shot["photo"])}.webp"><img loading="lazy" decoding="async" src="/assets/photos/{ESC(shot["photo"])}.webp" alt="{ESC(shot["alt"])}"></a>'
-                    for shot in entry['moments']
-                )
-                media += f'<div class="moments" role="group" aria-label="{e["role"]} photos">{thumbs}</div>'
             org=link(entry['url'],entry['organization']) if entry.get('url') else e['organization']
             anchor = f' id="{e["anchor"]}"' if e.get("anchor") else ""
-            entries.append(f'''<li{anchor} class="journey-entry {e.get('emphasis','')}"><div class="journey-date"><time datetime="{e['start']}">{e['dateLabel']}</time>{'<span class="ongoing">Current role</span>' if ongoing else ''}</div><p class="journey-org">{org}</p><h4>{e['role']}</h4><p class="journey-description">{e['description']}</p><span class="journey-category">{e['type']}</span>{media}</li>''')
+            projects=''
+            if entry.get('projects'):
+                items=''.join(
+                    f'<li><a href="/projects/{ESC(project["slug"])}/">{ESC(project["title"])}</a><span>{ESC(project["summary"])}</span></li>'
+                    for project in entry['projects']
+                )
+                projects=f'<ul class="journey-projects">{items}</ul>'
+            description=e['description'].replace('\n','<br>')
+            entries.append(f'''<li{anchor} class="journey-entry {e.get('emphasis','')}"><div class="journey-date"><time datetime="{e['start']}">{e['dateLabel']}</time>{'<span class="ongoing">Current role</span>' if ongoing else ''}</div><p class="journey-org">{org}</p><h4>{e['role']}</h4><p class="journey-description">{description}</p>{projects}<span class="journey-category">{e['type']}</span></li>''')
         year=ESC(group['year'])
         groups.append(f'<section class="journey-year-group" id="year-{year}" data-year="{year}" aria-labelledby="label-{year}"><h3 id="label-{year}">{year}</h3><ol>{"".join(entries)}</ol></section>')
     return ''.join(groups)
 
-sculpture_source=(ROOT/'js/sculpture.js').read_text()
+sculpture_source=(ROOT/'js/sculpture.js').read_text(encoding='utf-8')
 sculpture_excerpt=sculpture_source[sculpture_source.index('  function easeToward'):sculpture_source.index('  function draw')]
 
 syntax_token = re.compile(
@@ -256,17 +193,21 @@ def syntax_field(offsets=(0, 7, 14, 21)):
 
 context={
  'linkedin_url':ESC(profile['linkedin']),
+ 'codeforces_url':ESC(profile['codeforces']),
+ 'leetcode_url':ESC(profile['leetcode']),
  'syntax_field':syntax_field(),
  'sculpture_excerpt':'\n'.join(highlight(line.removeprefix('  ')) for line in sculpture_excerpt.rstrip().splitlines()),
  'network_previews':network_previews(),
  'nav':nav(),'footer':footer(),'arrow':ARROW,'project_items':project_markup(),'timeline_groups':timeline_markup(),
  'project_total':len(projects),
- 'github':link(profile['github'],'GitHub'),'zanskar':link(profile['zanskar'],'Zanskar'),
- 'linkedin':link(profile['linkedin'],'LinkedIn'),'instagram':link(profile['instagram'],'Instagram'),
+ 'github':link(profile['github'],'GitHub'),
+ 'linkedin':link(profile['linkedin'],'LinkedIn'),
+ 'codeforces':link(profile['codeforces'],'Codeforces'),
+ 'leetcode':link(profile['leetcode'],'LeetCode'),
  'email':ESC(profile['publicEmail']),
  'year_links':''.join(f'<a href="#year-{g["year"]}" class="year-link">{g["year"]}</a>' for g in timeline['groups']),
 }
-body=Template((ROOT/'templates/home.html').read_text()).substitute(context,zanskar_url=ESC(profile['zanskar']))
+body=Template((ROOT/'templates/home.html').read_text(encoding='utf-8')).substitute(context)
 for project in projects:
     path = ESC(project['slug'])
     anchor = f'class="constellation-node" href="/projects/{path}/"'
@@ -274,18 +215,40 @@ for project in projects:
     body = body.replace(anchor, f'{anchor} data-field="{project_field(project)}" data-categories="{fields}"')
 body=body.replace('20261125-5','20261202')
 body=body.replace('aria-label="Explore ', 'aria-label="Case study: ')
-schema={'@context':'https://schema.org','@type':'Person','name':profile['displayName'],'url':'https://kaus-thetaa.github.io/','email':profile['publicEmail'],'sameAs':[profile['github'],profile['linkedin'],profile['instagram']],'affiliation':{'@type':'CollegeOrUniversity','name':'MIT Manipal'},'description':'Computer Science and Engineering student building AI and software systems.'}
-write('index.html',head('Kaustubh Chaturvedi — ML, software & a curious mind','Kaustubh Chaturvedi, CSE student at MIT Manipal. Explore my work in local AI, embedded hardware and inventory software.').replace('</head>','<script type="application/ld+json">'+json.dumps(schema)+'</script></head>')+body)
+schema={'@context':'https://schema.org','@type':'Person','name':profile['displayName'],'url':SITE_URL+'/','email':profile['publicEmail'],'sameAs':[profile['github'],profile['linkedin'],profile['codeforces'],profile['leetcode']],'affiliation':{'@type':'Organization','name':'Crayon Data'},'alumniOf':{'@type':'CollegeOrUniversity','name':'SRM University, Kattankulathur'},'description':'Software engineer building full-stack and AI systems.'}
+write('index.html',head('Akhil Raj — full-stack, AI & competitive programming','Akhil Raj, Associate Engineer at Crayon Data in Chennai. Explore work in AI systems, collaborative software and competitive programming.').replace('</head>','<script type="application/ld+json">'+json.dumps(schema)+'</script></head>')+body)
+
+def case_sections(p):
+    if not p.get('overview'):
+        return None
+    li = lambda items: ''.join(items)
+    out = {}
+    out['overview'] = ''.join(f'<p>{ESC(t)}</p>' for t in p['overview'])
+    out['features'] = '<ul class="case-features">' + ''.join(f'<li><strong>{ESC(a)}</strong><span>{ESC(b)}</span></li>' for a, b in p.get('features', [])) + '</ul>' if p.get('features') else ''
+    out['flow'] = '<ol class="case-flow">' + ''.join(f'<li><strong>{ESC(a)}</strong><span>{ESC(b)}</span></li>' for a, b in p.get('flow', [])) + '</ol>' if p.get('flow') else ''
+    out['decisions'] = '<dl class="case-decisions">' + ''.join(f'<div><dt>{ESC(a)}</dt><dd>{ESC(b)}</dd></div>' for a, b in p.get('decisions', [])) + '</dl>' if p.get('decisions') else ''
+    out['challenges'] = '<dl class="case-decisions">' + ''.join(f'<div><dt>{ESC(a)}</dt><dd>{ESC(b)}</dd></div>' for a, b in p.get('challenges', [])) + '</dl>' if p.get('challenges') else ''
+    ref = p.get('reference')
+    out['reference'] = (f'<h2>{ESC(ref["title"])}.</h2><div class="case-table"><table><thead><tr>' + ''.join(f'<th>{ESC(h)}</th>' for h in ref['head']) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{ESC(c)}</td>' for c in r) + '</tr>' for r in ref['rows']) + '</tbody></table></div>') if ref else ''
+    out['next'] = '<ul class="case-next-list">' + ''.join(f'<li>{ESC(t)}</li>' for t in p.get('next', [])) + '</ul>' if p.get('next') else ''
+    out['facts'] = '<dl class="case-facts">' + ''.join(f'<div><dt>{ESC(a)}</dt><dd>{ESC(b)}</dd></div>' for a, b in p.get('facts', [])) + '</dl>' if p.get('facts') else ''
+    out['concepts'] = '<h2 class="aside-sub">Key concepts</h2><ul class="stack-tags">' + ''.join(f'<li>{ESC(c)}</li>' for c in p.get('concepts', [])) + '</ul>' if p.get('concepts') else ''
+    return out
+
+def case_article(p):
+    r = case_sections(p)
+    if not r:
+        return f'''<article><h2>The problem.</h2><p>{ESC(p['problem'])}</p><h2>What I built.</h2><p>{ESC(p['built'])}</p><p>{ESC(p['detail'])}</p><h2>What it does.</h2><p>{ESC(p['result'])}</p><h2>The constraints.</h2><p>{ESC(p['limit'])}</p><p class="source-note">{link(p['sourceUrl'],'Read the project documentation')}</p></article>'''
+    sec = lambda title, body: f'<h2>{title}</h2>{body}' if body else ''
+    return ('<article>' + sec('The problem.', f"<p>{ESC(p['problem'])}</p>") + sec('Overview.', f"<p class=\"case-lede\">{ESC(p['built'])}</p>" + r['overview'])
+        + sec('Key features.', r['features']) + sec('How it works.', r['flow']) + sec('Engineering decisions.', r['decisions'])
+        + sec('Challenges and fixes.', r['challenges']) + r['reference']
+        + sec('What it does.', f"<p>{ESC(p['result'])}</p>") + sec('The constraints.', f"<p>{ESC(p['limit'])}</p>")
+        + sec('What I would build next.', r['next'])
+        + f"<p class=\"source-note\">{link(p['sourceUrl'],'Read the project documentation')}</p></article>")
+
 for p in projects:
-    if p['slug']=='ai-os':
-        case=Template((ROOT/'templates/ai-os.html').read_text()).substitute(
-            artwork=artwork(p), source=link(p['repoUrl'],'View source','action-link'),
-            stack=''.join('<li>'+ESC(s)+'</li>' for s in p['stack']),
-            contact=link('mailto:'+profile['publicEmail'],'Let’s talk','action-link'),
-        )
-        write('projects/ai-os/index.html',head(p['title']+' — Kaustubh Chaturvedi',p['problem'],'/projects/ai-os/','ai-os-og.jpg')+nav()+case+footer())
-        continue
-    write('projects/'+p['slug']+'/index.html',head(p['title']+' — Kaustubh Chaturvedi',p['problem'],'/projects/'+p['slug']+'/',p['slug']+'-og.jpg')+nav()+f'''<main id="main" class="case-page shell" data-field="{project_field(p)}"><a class="back-link" href="/#work">Back to the work</a><header class="case-heading"><span>{' / '.join(p['category'])}</span><h1>{ESC(p['title'])}</h1><p>{ESC(p['subtitle'])}</p></header>{artwork(p)}<div class="case-layout"><article><h2>The problem.</h2><p>{ESC(p['problem'])}</p><h2>What I built.</h2><p>{ESC(p['built'])}</p><p>{ESC(p['detail'])}</p><h2>What it does.</h2><p>{ESC(p['result'])}</p><h2>The constraints.</h2><p>{ESC(p['limit'])}</p><p class="source-note">{link(p['sourceUrl'],'Read the project documentation')}</p></article><aside><h2>Inside the system</h2><ol class="architecture">{''.join('<li>'+ESC(s)+'</li>' for s in p['diagram'])}</ol><p class="small">Conceptual architecture</p><ul class="stack-tags">{''.join('<li>'+ESC(s)+'</li>' for s in p['stack'])}</ul>{link(p['repoUrl'],'View source','action-link')}{link(p['demo'],'Open simulation','action-link') if p.get('demo') else ''}</aside></div><div class="case-next"><h2>Something on your mind?</h2>{link('mailto:'+profile['publicEmail'],'Let’s talk','action-link')}</div></main>'''+footer())
-write('404.html',head('Page not found — Kaustubh Chaturvedi','This page could not be found.', '/404.html', noindex=True)+nav()+'<main id="main" class="not-found shell"><span>404</span><h1>A small<br>wrong turn.</h1><a class="action-link" href="/">Back to the portfolio '+ARROW+'</a></main>'+footer())
-write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://kaus-thetaa.github.io/sitemap.xml\n')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://kaus-thetaa.github.io'+p+'</loc></url>' for p in ['/']+['/projects/'+p['slug']+'/' for p in projects])+'</urlset>')
+    write('projects/'+p['slug']+'/index.html',head(p['title']+' — Akhil Raj',p['problem'],'/projects/'+p['slug']+'/',p['slug']+'-og.jpg')+nav()+f'''<main id="main" class="case-page shell" data-field="{project_field(p)}"><a class="back-link" href="/#work">Back to the work</a><header class="case-heading"><span>{' / '.join(p['category'])}</span><h1>{ESC(p['title'])}</h1><p>{ESC(p['subtitle'])}</p></header>{artwork(p)}<div class="case-layout">{case_article(p)}<aside>{(case_sections(p) or {}).get('facts','')}<h2>Inside the system</h2><ol class="architecture">{''.join('<li>'+ESC(s)+'</li>' for s in p['diagram'])}</ol><p class="small">Conceptual architecture</p>{(case_sections(p) or {}).get('concepts','')}<h2 class="aside-sub">Stack</h2><ul class="stack-tags">{''.join('<li>'+ESC(s)+'</li>' for s in p['stack'])}</ul>{link(p['repoUrl'],'View source','action-link')}{link(p['demo'],'Open simulation','action-link') if p.get('demo') else ''}</aside></div><div class="case-next"><h2>Something on your mind?</h2>{link('mailto:'+profile['publicEmail'],'Let’s talk','action-link')}</div></main>'''+footer())
+write('404.html',head('Page not found — Akhil Raj','This page could not be found.', '/404.html', noindex=True)+nav()+'<main id="main" class="not-found shell"><span>404</span><h1>A small<br>wrong turn.</h1><a class="action-link" href="/">Back to the portfolio '+ARROW+'</a></main>'+footer())
+write('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE_URL}'+p+'</loc></url>' for p in ['/']+['/projects/'+p['slug']+'/' for p in projects])+'</urlset>')

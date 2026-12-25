@@ -27,7 +27,9 @@
   --width: 1600px;
 }
 
-[data-filter="ML"], [data-field="ML"] { --field: var(--variable); }
+[data-filter="AI"], [data-field="AI"] { --field: var(--variable); }
 [data-filter="Software"], [data-field="Software"] { --field: var(--control); }
+[data-filter="Systems"], [data-field="Systems"] { --field: var(--string); }
+[data-filter="ML"], [data-field="ML"] { --field: var(--variable); }
 [data-filter="Embedded"], [data-field="Embedded"] { --field: var(--string); }
 [data-filter="Flight"], [data-field="Flight"] { --field: var(--type); }

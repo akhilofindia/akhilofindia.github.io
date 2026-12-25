@@ -58,9 +58,12 @@ export function installHeadings(motion) {
 
 // Rasterize both layers once. Only the opacity of the brighter glyphs animates at rest.
 function drawSilhouette(image) {
+  const frameWidth = image.clientWidth || image.naturalWidth;
+  const frameHeight = image.clientHeight || image.naturalHeight;
   const grid = document.createElement('canvas');
-  grid.width = Math.max(56, Math.min(94, Math.round(image.clientWidth / 7.3)));
-  grid.height = Math.round(grid.width * 1.1);
+  grid.width = Math.max(56, Math.min(94, Math.round(frameWidth / 7.3)));
+  // Keep glyph cells unstretched: canvas pixels are 10×14, then CSS fills the frame.
+  grid.height = Math.max(40, Math.round(grid.width * (frameHeight / frameWidth) * (10 / 14)));
   const canvas = document.createElement('canvas');
   canvas.width = grid.width * 10;
   canvas.height = grid.height * 14;
@@ -68,10 +71,24 @@ function drawSilhouette(image) {
   const accents = canvas.cloneNode();
   accents.className = 'glyph-accents';
   const accent = accents.getContext('2d');
-  const sample = grid.getContext('2d');
+  const sample = grid.getContext('2d', {willReadFrequently: true});
   const ctx = canvas.getContext('2d');
   if (!sample || !ctx || !accent) return;
-  sample.drawImage(image, 0, 0, grid.width, grid.height);
+  sample.clearRect(0, 0, grid.width, grid.height);
+  // Match object-fit: contain so the full cutout stays in the ASCII grid.
+  const scale = Math.min(frameWidth / image.naturalWidth, frameHeight / image.naturalHeight);
+  const drawWidth = image.naturalWidth * scale;
+  const drawHeight = image.naturalHeight * scale;
+  const [xPos, yPos] = getComputedStyle(image).objectPosition.split(' ').map(parseFloat);
+  const offsetX = (frameWidth - drawWidth) * (Number.isFinite(xPos) ? xPos : 50) / 100;
+  const offsetY = (frameHeight - drawHeight) * (Number.isFinite(yPos) ? yPos : 50) / 100;
+  sample.drawImage(
+    image,
+    offsetX / frameWidth * grid.width,
+    offsetY / frameHeight * grid.height,
+    drawWidth / frameWidth * grid.width,
+    drawHeight / frameHeight * grid.height
+  );
   const {data} = sample.getImageData(0, 0, grid.width, grid.height);
   const theme = getComputedStyle(image);
   const colors = ['--control','--variable','--type','--text'].map(key => theme.getPropertyValue(key).trim());
@@ -79,12 +96,14 @@ function drawSilhouette(image) {
   ctx.font = accent.font = 'bold 14px monospace';
   ctx.textAlign = accent.textAlign = 'center';
   for (let i = 0; i < data.length; i += 4) {
-    const light = .3 * data[i] + .6 * data[i+1] + .1 * data[i+2];
-    const value = Math.max(0, Math.min(1, (light - 26) / 133));
+    const alpha = data[i + 3] / 255;
+    if (alpha < .12) continue;
+    const light = (.3 * data[i] + .6 * data[i+1] + .1 * data[i+2]) * alpha;
+    const value = Math.max(0, Math.min(1, (light - 18) / 118));
     const col = (i / 4) % grid.width;
     const row = Math.floor(i / 4 / grid.width);
     ctx.fillStyle = colors[value > .73 ? 3 : (col + row * 7) % 11 < 2 ? 0 : value > .42 ? 1 : 2];
-    ctx.globalAlpha = .24 + value * .59;
+    ctx.globalAlpha = (.24 + value * .59) * alpha;
     const ramp = tones[(col * 17 + row * 7 + Math.floor(light)) % tones.length];
     ctx.fillText(ramp[Math.round(value * (ramp.length - 1))], col * 10 + 5, row * 14 + 12);
     if (value > .32 && Math.random() < .14) {

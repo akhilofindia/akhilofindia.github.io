@@ -1,36 +1,266 @@
 {
   "projects": [
     {
-      "slug": "ai-os",
-      "title": "AI-OS",
-      "subtitle": "Your files. Your machine. Your AI.",
+      "slug": "deep-researcher-agent",
+      "title": "Deep Researcher Agent",
+      "subtitle": "Ask a document. Get a grounded answer.",
       "category": [
-        "ML",
+        "AI"
+      ],
+      "repo": "deep-researcher-agent",
+      "status": "shipping",
+      "problem": "Long PDFs and research notes are hard to query without reading every page.",
+      "built": "A full-stack document Q&A agent that extracts text, chunks it, embeds it, searches a vector index, and returns grounded answers through a React and TypeScript frontend.",
+      "result": "Upload a PDF or text file, ask in natural language, and inspect source-aware results in real time.",
+      "stack": [
+        "RAG",
+        "FastAPI",
+        "React",
+        "FAISS",
+        "SentenceTransformers"
+      ],
+      "detail": "The pipeline runs PDF extraction, chunking, MiniLM embeddings, and FAISS vector search before the answer is assembled. The public repository documents a FastAPI backend and a React TypeScript interface.",
+      "limit": "Answers stay grounded in the uploaded documents. Scanned pages still need OCR, and multi-document querying is listed as future work in the repository.",
+      "diagram": [
+        "PDF extraction",
+        "Chunk and embed",
+        "Vector search",
+        "Grounded answer"
+      ],
+      "repoUrl": "https://github.com/akhilofindia/deep-researcher-agent",
+      "sourceUrl": "https://github.com/akhilofindia/deep-researcher-agent/blob/main/README.md",
+      "confirmed": true
+    },
+    {
+      "slug": "ai-blood-report-analyzer",
+      "title": "AI Blood Report Analyzer",
+      "subtitle": "CBC values, interpreted in a dashboard.",
+      "category": [
+        "AI"
+      ],
+      "repo": "AI-Blood-report-analyzer",
+      "status": "shipping",
+      "problem": "A complete blood count is useful only if the numbers can be read quickly.",
+      "built": "A Random Forest model for CBC interpretation, wrapped in a React and Tailwind dashboard.",
+      "result": "The interface turns report values into a readable analysis view.",
+      "stack": [
+        "Random Forest",
+        "React.js",
+        "Python",
+        "Tailwind"
+      ],
+      "detail": "Built between January and May 2026. The model handles CBC interpretation and the dashboard presents the result.",
+      "limit": "This is an interpretation aid, not a clinical diagnosis tool.",
+      "diagram": [
+        "CBC values",
+        "Random Forest",
+        "Interpretation",
+        "Dashboard"
+      ],
+      "repoUrl": "https://github.com/akhilofindia/AI-Blood-report-analyzer",
+      "sourceUrl": "https://github.com/akhilofindia/AI-Blood-report-analyzer",
+      "confirmed": true
+    },
+    {
+      "slug": "job-recommendation-system",
+      "title": "Job Recommendation System",
+      "subtitle": "Match a resume to the listing.",
+      "category": [
+        "AI"
+      ],
+      "repo": "job-recommendation-system",
+      "status": "shipping",
+      "problem": "Resume screening is slow when every listing has to be compared by hand.",
+      "built": "A matcher that compares resumes to job descriptions with NLP and similarity search over scraped listings.",
+      "result": "The system ranks listings against a resume instead of leaving the comparison manual.",
+      "stack": [
+        "NLP",
+        "Python",
+        "Web Scraping"
+      ],
+      "detail": "Built between April and June 2025. Listings are scraped, then compared with the resume through NLP similarity search.",
+      "limit": "Recommendations depend on the scraped listing set and the text extracted from the resume.",
+      "diagram": [
+        "Resume text",
+        "Job listings",
+        "NLP similarity",
+        "Ranked matches"
+      ],
+      "repoUrl": "https://github.com/akhilofindia",
+      "sourceUrl": "https://github.com/akhilofindia",
+      "confirmed": true
+    },
+    {
+      "slug": "codecollab",
+      "title": "CodeCollab",
+      "subtitle": "Edit the same file, live.",
+      "category": [
         "Software"
       ],
-      "repo": "ai-os",
+      "repo": "codecollab",
       "status": "shipping",
-      "problem": "Finding a file should not mean remembering what you named it.",
-      "built": "An offline Windows assistant that searches, summarizes and organizes files using a local language model and semantic search.",
-      "result": "Local inference. Review-before-apply file actions. Recoverable deletion.",
+      "problem": "Pairing on code falls apart when each person is looking at a different copy.",
+      "built": "A real-time collaborative code editor. Flask-SocketIO and Redis drive low-latency sync.",
+      "result": "Multiple people can edit together with updates kept in sync.",
       "stack": [
-        "Python",
-        "Ollama",
-        "PyQt6",
-        "ChromaDB"
+        "Flask-SocketIO",
+        "Redis",
+        "PostgreSQL"
       ],
-      "detail": "Phi-3 Mini handles language tasks while sentence-transformers and ChromaDB make documents searchable by meaning. The interface separates the proposed action from its execution, and duplicate removal uses the recycle bin.",
-      "limit": "Requires a Windows machine and local model installation. Performance depends on available hardware.",
+      "detail": "Built in September 2025. Socket events carry edits, Redis keeps the live state, and PostgreSQL stores the durable record.",
+      "limit": "A public repository for this project is not listed on the GitHub profile used here.",
       "diagram": [
-        "Your documents",
-        "Local embeddings",
-        "Semantic search",
-        "Local response"
+        "Editor clients",
+        "Socket events",
+        "Redis sync",
+        "PostgreSQL"
       ],
-      "media": "ai-os",
-      "source": "README.md",
-      "repoUrl": "https://github.com/kaus-thetaa/ai-os",
-      "sourceUrl": "https://github.com/kaus-thetaa/ai-os/blob/main/README.md",
+      "repoUrl": "https://github.com/akhilofindia",
+      "sourceUrl": "https://github.com/akhilofindia",
+      "confirmed": true
+    },
+    {
+      "slug": "real-time-collaborative-drawing-canvas",
+      "title": "Collaborative Drawing Canvas",
+      "subtitle": "A whiteboard that stays in sync.",
+      "category": [
+        "Software"
+      ],
+      "repo": "Real-Time-Collaborative-Drawing-Canvas",
+      "status": "shipping",
+      "problem": "A shared sketch needs low-latency drawing, rooms, and a way to undo.",
+      "built": "A multi-user whiteboard over native WebSockets, with undo/redo, rooms, and a live FPS and latency panel.",
+      "result": "People in the same room see strokes as they happen, with a panel for frame rate and latency.",
+      "stack": [
+        "Node.js",
+        "WebSockets",
+        "Canvas"
+      ],
+      "detail": "Built between October and November 2025. Native WebSockets carry drawing events, and the client keeps undo/redo history per room.",
+      "limit": "The live panel reports client-side FPS and latency for the current session.",
+      "diagram": [
+        "Canvas input",
+        "WebSocket room",
+        "Broadcast strokes",
+        "Undo and redo"
+      ],
+      "repoUrl": "https://github.com/akhilofindia/Real-Time-Collaborative-Drawing-Canvas",
+      "sourceUrl": "https://github.com/akhilofindia/Real-Time-Collaborative-Drawing-Canvas",
+      "confirmed": true
+    },
+    {
+      "slug": "fileforge",
+      "title": "FileForge",
+      "subtitle": "Uploads that can resume.",
+      "category": [
+        "Systems"
+      ],
+      "repo": "fileforge",
+      "status": "shipping",
+      "problem": "Large file transfers fail when a single request has to finish in one shot.",
+      "built": "A Go file-sharing platform with chunked resumable uploads and goroutine-driven concurrency.",
+      "result": "Uploads can continue in chunks, with concurrent handling on the server.",
+      "stack": [
+        "Go",
+        "PostgreSQL",
+        "Goroutines"
+      ],
+      "detail": "Built between January and February 2026. Files are split into chunks so an interrupted upload can resume.",
+      "limit": "A public repository for this project is not listed on the GitHub profile used here.",
+      "diagram": [
+        "Chunk the file",
+        "Upload pieces",
+        "Resume if needed",
+        "Store metadata"
+      ],
+      "repoUrl": "https://github.com/akhilofindia",
+      "sourceUrl": "https://github.com/akhilofindia",
+      "confirmed": true
+    },
+    {
+      "slug": "wholesale-medicine-management-system",
+      "title": "Wholesale Medicine Management",
+      "subtitle": "Bulk medicine trade, with roles.",
+      "category": [
+        "Software"
+      ],
+      "repo": "Wholesale-medicine-management-system",
+      "status": "shipping",
+      "problem": "Wholesale medicine orders need inventory, roles, and authenticated access.",
+      "built": "A full-stack MERN marketplace for bulk medicine trade, with role-aware CRUD and auth.",
+      "result": "Buyers and operators work from the same catalog with permissions attached to each role.",
+      "stack": [
+        "MongoDB",
+        "Express",
+        "React"
+      ],
+      "detail": "Built between January and June 2025. The marketplace covers listing, ordering, and role-aware updates.",
+      "limit": "The public repository is the source for setup and current feature status.",
+      "diagram": [
+        "Catalog",
+        "Role-aware CRUD",
+        "Auth",
+        "Orders"
+      ],
+      "repoUrl": "https://github.com/akhilofindia/Wholesale-medicine-management-system",
+      "sourceUrl": "https://github.com/akhilofindia/Wholesale-medicine-management-system",
+      "confirmed": true
+    },
+    {
+      "slug": "battlegrid",
+      "title": "BattleGrid",
+      "subtitle": "Grid combat with fog of war.",
+      "category": [
+        "Systems"
+      ],
+      "repo": "battlegrid",
+      "status": "shipping",
+      "problem": "A tactics game needs pathfinding, visibility, and turn order on a grid.",
+      "built": "A turn-based strategy game in C++ and SDL2, with grid combat and dynamic fog of war over A* pathfinding.",
+      "result": "Units move on a grid, and unseen tiles stay hidden until they are explored.",
+      "stack": [
+        "C++",
+        "SDL2",
+        "A*"
+      ],
+      "detail": "Built between June and August 2025. A* finds paths, and fog of war updates as units move.",
+      "limit": "A public repository for this project is not listed on the GitHub profile used here.",
+      "diagram": [
+        "Grid map",
+        "A* pathfinding",
+        "Fog of war",
+        "Turn combat"
+      ],
+      "repoUrl": "https://github.com/akhilofindia",
+      "sourceUrl": "https://github.com/akhilofindia",
+      "confirmed": true
+    },
+    {
+      "slug": "connection-manager",
+      "title": "Connection Manager",
+      "subtitle": "Friend discovery on a social graph.",
+      "category": [
+        "Systems"
+      ],
+      "repo": "Connection-manager",
+      "status": "shipping",
+      "problem": "Friend suggestions need a graph, not a flat list of names.",
+      "built": "A C++ social-graph engine for friend discovery, using Dijkstra’s and Prim’s algorithms.",
+      "result": "The graph can surface nearby connections and spanning structure across the network.",
+      "stack": [
+        "C++",
+        "Graph Algorithms"
+      ],
+      "detail": "Built between January and February 2025. Dijkstra finds shortest paths between people, and Prim builds a minimum spanning tree over the graph.",
+      "limit": "This is a graph engine, not a hosted social network.",
+      "diagram": [
+        "People as nodes",
+        "Friendship edges",
+        "Dijkstra paths",
+        "Prim spanning tree"
+      ],
+      "repoUrl": "https://github.com/akhilofindia/Connection-manager",
+      "sourceUrl": "https://github.com/akhilofindia/Connection-manager",
       "confirmed": true
     }
   ]

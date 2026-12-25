@@ -1,9 +1,9 @@
 {
-  "name": "kaustubh-portfolio",
+  "name": "akhil-portfolio",
   "private": true,
   "scripts": {
-    "preview": "python3 -m http.server 8000",
-    "render": "python3 scripts/render.py",
+    "preview": "python -m http.server 8000",
+    "render": "python scripts/render.py",
     "qa": "node scripts/qa.cjs",
     "sync:github": "node scripts/sync-github.mjs"
   },

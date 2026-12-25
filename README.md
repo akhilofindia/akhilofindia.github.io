@@ -1,8 +1,8 @@
-# Kaustubh Chaturvedi
+# Akhil Raj
 
-Personal portfolio: https://kaus-thetaa.github.io/
+Personal portfolio for Akhil Raj, Associate Engineer at Crayon Data.
 
-Static HTML, CSS and ES modules. Serve locally with `python3 -m http.server 8000`. GitHub Pages deploys `main` from the root directory.
+Static HTML, CSS and ES modules. Serve locally with `python -m http.server 8000`. GitHub Pages deploys `main` from the root directory.
 
 - `data/profile.json`: identity and integration configuration
 - `data/projects.json`: curated projects
