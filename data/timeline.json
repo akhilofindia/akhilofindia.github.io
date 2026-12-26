@@ -42,28 +42,19 @@
           "description": "Reached Codeforces Expert at 1788, ranked 448 in India, and LeetCode Guardian at 2222, in the top 1%. More than 3000 problems solved across both platforms.",
           "confirmed": true,
           "emphasis": "featured",
-          "url": "https://codeforces.com/profile/akhil"
-        },
-        {
-          "start": "2025",
-          "end": "2025",
-          "dateLabel": "2025",
-          "organization": "Tech Olympiad",
-          "role": "2nd in the preliminary round",
-          "type": "Contest",
-          "description": "Came 2nd worldwide in the Tech Olympiad 2025 Algorithm Competition preliminary round, then represented India in Tehran.",
-          "confirmed": true,
-          "emphasis": "featured"
-        },
-        {
-          "start": "2025",
-          "end": "2025",
-          "dateLabel": "2025",
-          "organization": "Meta Hacker Cup",
-          "role": "Round 3",
-          "type": "Contest",
-          "description": "Advanced to Round 3 of Meta Hacker Cup 2025, finishing 198th worldwide.",
-          "confirmed": true
+          "url": "https://codeforces.com/profile/akhil",
+          "highlights": [
+            {
+              "organization": "Tech Olympiad",
+              "role": "2nd in the preliminary round",
+              "description": "Came 2nd worldwide in the Tech Olympiad 2025 Algorithm Competition preliminary round, then represented India in Tehran."
+            },
+            {
+              "organization": "Meta Hacker Cup",
+              "role": "Round 3",
+              "description": "Advanced to Round 3 of Meta Hacker Cup 2025, finishing 198th worldwide."
+            }
+          ]
         }
       ]
     },

@@ -25,7 +25,7 @@ def link(url, label, cls=''):
     return f'<a class="{cls}" href="{ESC(url)}" rel="noopener">{ESC(label)}{ARROW}</a>'
 
 SITE_URL = 'https://akhilofindia.github.io'
-ASSET_VERSION = 'akhil-bonus-track-1'
+ASSET_VERSION = 'akhil-2025-together-1'
 SOCIAL_IMAGE_ALTS = {
     'og.jpg': 'Akhil Raj, full-stack and AI software engineer. Portfolio and selected work.',
 }
@@ -156,7 +156,14 @@ def timeline_markup():
                 )
                 projects=f'<ul class="journey-projects">{items}</ul>'
             description=e['description'].replace('\n','<br>')
-            entries.append(f'''<li{anchor} class="journey-entry {e.get('emphasis','')}"><div class="journey-date"><time datetime="{e['start']}">{e['dateLabel']}</time>{'<span class="ongoing">Current role</span>' if ongoing else ''}</div><p class="journey-org">{org}</p><h4>{e['role']}</h4><p class="journey-description">{description}</p>{projects}<span class="journey-category">{e['type']}</span></li>''')
+            highlights=''
+            if entry.get('highlights'):
+                items=''.join(
+                    f'<div class="journey-highlight"><p class="journey-org">{ESC(item["organization"])}</p><h5>{ESC(item["role"])}</h5><p class="journey-description">{ESC(item["description"])}</p></div>'
+                    for item in entry['highlights']
+                )
+                highlights=f'<div class="journey-highlights">{items}</div>'
+            entries.append(f'''<li{anchor} class="journey-entry {e.get('emphasis','')}"><div class="journey-date"><time datetime="{e['start']}">{e['dateLabel']}</time>{'<span class="ongoing">Current role</span>' if ongoing else ''}</div><p class="journey-org">{org}</p><h4>{e['role']}</h4><p class="journey-description">{description}</p>{projects}{highlights}<span class="journey-category">{e['type']}</span></li>''')
         year=ESC(group['year'])
         groups.append(f'<section class="journey-year-group" id="year-{year}" data-year="{year}" aria-labelledby="label-{year}"><h3 id="label-{year}">{year}</h3><ol>{"".join(entries)}</ol></section>')
     return ''.join(groups)

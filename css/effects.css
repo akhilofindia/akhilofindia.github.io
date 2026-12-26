@@ -680,6 +680,31 @@ html[data-motion="on"]:not([data-ambient="still"]) .syntax-stage.is-in-view .sil
 
 .now-section { grid-template-columns: 1fr; }
 
+.journey-highlights {
+  margin-top: 36px;
+  display: grid;
+  gap: 28px;
+}
+.journey-highlight .journey-org {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.journey-highlight h5 {
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 400;
+  max-width: 28ch;
+}
+.journey-highlight .journey-description {
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .journey-highlight h5 { font-size: 20px; }
+  .journey-highlights { margin-top: 28px; gap: 22px; }
+}
+
 /* Additional photos stay next to their role. Each link opens the full frame. */
 @media (max-width: 700px) {
   .journey-entry[id] { scroll-margin-top: 92px; }
