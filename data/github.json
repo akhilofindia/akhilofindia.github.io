@@ -1,17 +1,22 @@
 {
-  "updated": "2026-12-25T19:50:15.822Z",
+  "updated": "2026-12-26T07:24:50.201Z",
   "publicRepoCount": 26,
   "repos": [
     {
-      "name": "Akhil-Portfolio",
+      "name": "akhilofindia.github.io",
       "description": null,
       "language": "HTML",
       "topics": [],
       "stars": 0,
-      "pushed_at": "2026-12-25T19:49:47Z",
-      "url": "https://github.com/akhilofindia/Akhil-Portfolio",
+      "pushed_at": "2026-12-25T19:50:16Z",
+      "url": "https://github.com/akhilofindia/akhilofindia.github.io",
       "archived": false,
-      "latestCommit": null
+      "latestCommit": {
+        "message": "Update public GitHub activity",
+        "date": "2026-12-25T19:50:15Z",
+        "url": "https://github.com/akhilofindia/akhilofindia.github.io/commit/02341b072a19a7c8ba8f678265d9784860b79d7d",
+        "repo": "akhilofindia.github.io"
+      }
     },
     {
       "name": "Barca-Morethanahack",
